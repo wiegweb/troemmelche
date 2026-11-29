@@ -976,7 +976,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 @media(prefers-reduced-motion:reduce){.celebration{display:none}}
 
 /* ===== Schrom: rut un wiß, Bierdeckel ===== */
-:root{--rot:#b3121f;--rot-d:#7d0b14;--paper:#fff;--ink:#2a1214;--mut:#7a5a5d;--line:#f0dadb;--tint:#fbeeee;--card:#fff;--ok:#b3121f;--dsp:"Barlow Condensed","Arial Narrow",sans-serif}
+:root{--lila:#553582;--rot:#b3121f;--rot-d:#7d0b14;--paper:#fff;--ink:#2a1214;--mut:#7a5a5d;--line:#f0dadb;--tint:#fbeeee;--card:#fff;--ok:#b3121f;--dsp:"Barlow Condensed","Arial Narrow",sans-serif}
 body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .topbar{background:var(--rot);padding-top:env(safe-area-inset-top);border:0}
 .topbar .schrom-header{position:relative;max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px 12px;border:0}
@@ -1011,7 +1011,7 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .tdeckel.on{opacity:1;filter:none}
 .tdeckel.on .deckel{transform:scale(1.08)}
 .tdeckel.on b{margin-top:12px}
-.tdeckel.on .deckel{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--rot)}
+.tdeckel.on .deckel{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--team)}
 .deckel-teams:has(.tdeckel:nth-child(-n+2):last-child){justify-content:center}
 .turn-heading h2{font:800 26px var(--dsp);letter-spacing:0}
 .card.mystery{background:var(--rot);border-radius:18px;box-shadow:inset 0 0 0 6px var(--rot),inset 0 0 0 9px #fff}
@@ -1037,6 +1037,9 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .card.mystery:has(.glas-uhr) .q,.card.mystery:has(.glas-uhr) .eq{margin-left:84px}
 @media(max-width:380px){.glas-uhr img{height:120px}}
 @media(prefers-reduced-motion:reduce){.tdeckel,.tdeckel .deckel{transition:none}}
+.team-rot{--team:var(--rot)}.team-lila{--team:var(--lila)}
+.tdeckel.on b{color:var(--team)}
+.deckel-name input:focus{border-color:var(--team)}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp">
 </head>
@@ -1102,25 +1105,27 @@ const DONATE_URL  = "";   // ← hier später den Spendenlink eintragen, z. B. "
 const PLAY_SECONDS = 90;
 
 const RULES = [
+  "<strong>Schrööm sammeln.</strong> Jedes Team hat einen Deckel. Wer zuerst <b>10 Schrööm</b> hat, gewinnt.",
   "<strong>Hören & raten.</strong> Reihum auf einem Gerät spielen. Verdeckten Titel oder Interpreten laut nennen.",
-  "<strong>Jahr einordnen.</strong> Auf eine Lücke im Zeitstrahl tippen. Richtig? Karte behalten. Gleiche Jahre dürfen nebeneinander liegen. Es zählt das Erscheinungsjahr.",
-  "<strong>Bonuspunkte.</strong> Nach dem Aufdecken jeden richtigen Tipp bestätigen: je <b>1 Punkt + 1 Kamelle</b>, auch bei falschem Jahr. Vorgegebene Angaben zählen nicht.",
-  "<strong>Kamelle einsetzen.</strong> <b>3 Kamelle</b> überspringen eine Karte. Eure Bonuspunkte bleiben erhalten.",
-  "<strong>Ziel erreichen.</strong> Die gewählte Kartenzahl gewinnt. Bei <b>Ohne Zeitstrahl</b> zählt stattdessen das Punkteziel."
+  "<strong>Jahr einordnen.</strong> Auf eine Lücke im Zeitstrahl tippen. Richtig? Karte behalten und <b>1 Schrom</b>. Gleiche Jahre dürfen nebeneinander liegen. Es zählt das Erscheinungsjahr.",
+  "<strong>Interpret und Titel.</strong> Nach dem Aufdecken jeden richtigen Tipp bestätigen: je <b>1 Schrom + 1 Kamelle</b>, auch bei falschem Jahr. Vorgegebene Angaben zählen nicht.",
+  "<strong>Kamelle einsetzen.</strong> <b>3 Kamelle</b> überspringen einen Song. Eure Schrööm bleiben."
 ];
 
 const MODES = {
-  hoer:{label:"Klassisch",hint:"In den Zeitstrahl einordnen. Titel und Interpret für Bonuspunkte erraten.",fields:["a","t"]},
-  quiz:{label:"Nur das Jahr",hint:"Nur das Jahr einordnen. Interpret und Titel sind sichtbar, ohne Bonus.",fields:[]},
-  artist:{label:"Nur Titel raten",hint:"Interpret ist vorgegeben. Erratet den Titel: 1 Bonuspunkt. Das Jahr ordnet ihr in den Zeitstrahl ein.",fields:["t"]},
-  title:{label:"Nur Interpret raten",hint:"Titel ist vorgegeben. Erratet den Interpreten: 1 Bonuspunkt. Das Jahr ordnet ihr in den Zeitstrahl ein.",fields:["a"]},
+  hoer:{label:"Klassisch",hint:"Bis zu 3 Schrööm pro Song: Jahr, Interpret und Titel.",fields:["a","t"]},
+  quiz:{label:"Nur das Jahr",hint:"Interpret und Titel sind sichtbar. 1 Schrom fürs richtige Jahr.",fields:[]},
+  artist:{label:"Nur Titel raten",hint:"Interpret ist vorgegeben. Bis zu 2 Schrööm: Jahr und Titel.",fields:["t"]},
+  title:{label:"Nur Interpret raten",hint:"Titel ist vorgegeben. Bis zu 2 Schrööm: Jahr und Interpret.",fields:["a"]},
   mix:{label:"Mix",hint:"Klassisch, Nur Titel raten und Nur Interpret raten wechseln von Song zu Song.",fields:[]},
-  duel:{label:"Ohne Zeitstrahl",hint:"Interpret und Titel erraten. Je 1 Punkt. Wer zuerst das Punkteziel erreicht, gewinnt.",fields:["a","t"]}
+  duel:{label:"Ohne Zeitstrahl",hint:"Ohne Jahr. Bis zu 2 Schrööm: Interpret und Titel.",fields:["a","t"]}
 };
 const FIELD_NAMES = {a:"Interpret",t:"Titel"};
 const roundMode = () => MODES[game?.roundMode || setup.mode] || MODES.hoer;
 const isDuel = () => setup.mode === "duel";
-const progressOf = p => isDuel() ? p.bonusTotal : p.cards.length;
+const SCHROEM_ZIEL = 10;
+// Schrööm: je richtig eingeordnetem Jahr 1 (Startkarte zählt nicht) plus je richtig genanntem verdeckten Interpret/Titel 1
+const progressOf = p => isDuel() ? p.bonusTotal : Math.max(0,p.cards.length-1) + p.bonusTotal;
 const bonusComplete = () => !game || roundMode().fields.every(k=>typeof game.bonus[k]==="boolean");
 
 const THEMES = {
@@ -1272,7 +1277,7 @@ if(!setup){
 }
 setup = { ...setup,
   count: Math.max(1, Math.min(6, Math.round(Number(setup.count)||2))),
-  target: Math.max(3, Math.min(30, Math.round(Number(setup.target)||10))),
+  target: SCHROEM_ZIEL,
   player: ["yt","sp","itunes","deezer"].includes(setup.player)?setup.player:"yt",
   mode: Object.hasOwn(MODES,setup.mode) ? setup.mode : "hoer",
   theme: THEMES[setup.theme] ? setup.theme : "eigene",
@@ -1711,10 +1716,10 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(placeYT);
    ========================================================= */
 let setupOpen = { opts:false, music:false, songs:false };
 function namesFor(theme, n){ const base = (THEMES[theme]||{}).names || []; return Array.from({length:n}, (_,i)=> base[i] || ("Team " + (i+1))); }
-const deckelImg=n=>`img/deckel-${Math.max(0,Math.min(10,n))}.webp`;
-function deckel(n,label,extra=""){
+const deckelImg=(n,lila)=>`img/deckel-${lila?"lila-":""}${Math.max(0,Math.min(10,n))}.webp`;
+function deckel(n,label,extra="",team=0){
   const over=n>10?`<span class="deckel-plus">+${n-10}</span>`:"";
-  return `<span class="deckel ${extra}"><img src="${deckelImg(n)}" width="140" height="140" alt="${label}">${over}</span>`;
+  return `<span class="deckel ${extra}"><img src="${deckelImg(n,team%2===1)}" width="140" height="140" alt="${label}">${over}</span>`;
 }
 /* Hör-Uhr: volles Kölsch je Song, leert sich in 30 Sekunden Wiedergabe */
 const GLAS_SEK=30; const glasUhr={song:null,ms:0,last:0};
@@ -1745,15 +1750,14 @@ function renderSetup(){
         <label class="l">Wer kritt ene Deckel?</label>
         <div class="stepper"><button id="minus" aria-label="Weniger Teams" ${n<=1?"disabled":""}>−</button><b>${n}</b><button id="plus" aria-label="Mehr Teams" ${n>=6?"disabled":""}>+</button><span class="hint" style="margin-left:auto">bis zu 6 Teams</span></div>
         <div class="chips" style="margin-top:14px">${Object.entries(THEMES).map(([k,t])=>`<button class="chip ${setup.theme===k?"on":""}" data-th="${k}">${t.label}</button>`).join("")}</div>
-        <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name">${deckel(0,"")}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
+        <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name team-${i%2?"lila":"rot"}">${deckel(0,"","",i)}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
       </div>
       <button class="btn red big" id="start">Opjepass!</button>
       <p class="selection-warning" id="selectionWarning" hidden></p>
-      <details class="box" id="dOpts" ${setupOpen.opts?"open":""}><summary>Spielart & Ziel <small>${MODES[setup.mode].label} · ${setup.target} ${isDuel()?"Punkte":"Karten"}</small></summary>
+      <details class="box" id="dOpts" ${setupOpen.opts?"open":""}><summary>Spielart <small>${MODES[setup.mode].label}</small></summary>
         <div class="mode-grid" id="modeSeg">${Object.entries(MODES).map(([key,mode])=>`<button data-m="${key}" aria-pressed="${setup.mode===key}" class="${setup.mode===key?"on":""}">${mode.label}</button>`).join("")}</div>
         <p class="hint">${MODES[setup.mode].hint}</p>
-        <label class="l" style="margin-top:12px">${isDuel()?"Punkte":"Karten"} zum Sieg</label>
-        <div class="stepper"><button id="tMinus" aria-label="Weniger ${isDuel()?'Punkte':'Karten'}" ${setup.target<=3?"disabled":""}>−</button><b>${setup.target}</b><button id="tPlus" aria-label="Mehr ${isDuel()?'Punkte':'Karten'}" ${setup.target>=30?"disabled":""}>+</button><span class="hint" style="margin-left:auto">${valid} Songs im Stapel</span></div>
+        <p class="hint">Wer zuerst 10 Schrööm op d'r Deckel hät, gewinnt. ${valid} Songs im Stapel.</p>
       </details>
       <details class="box" id="dMusic" ${setupOpen.music?"open":""}><summary>Playerauswahl <small>${PLAYERS[setup.player].name}</small></summary>
         ${renderPlayerSelection()}
@@ -1774,8 +1778,7 @@ function renderSetup(){
   $("#plus").onclick = () => { setup.count = Math.min(6, n+1); if(setup.names.length < setup.count) setup.names.push(namesFor(setup.theme==="eigene"?"koelsch":setup.theme, setup.count)[setup.count-1]); saveSetup(); renderSetup(); };
   app.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { setup.theme = b.dataset.th; setup.names = namesFor(setup.theme, 6); saveSetup(); renderSetup(); });
   $("#modeSeg").querySelectorAll("button").forEach(b => b.onclick = () => { setup.mode = b.dataset.m; saveSetup(); renderSetup(); });
-  $("#tMinus").onclick = () => { setup.target = Math.max(3, setup.target-1); saveSetup(); renderSetup(); };
-  $("#tPlus").onclick = () => { setup.target = Math.min(30, setup.target+1); saveSetup(); renderSetup(); };
+
   $("#dOpts").ontoggle = e => setupOpen.opts = e.target.open;
   $("#dMusic").ontoggle = e => setupOpen.music = e.target.open;
   $("#start").onclick = startGame;
@@ -1903,10 +1906,10 @@ function bonusPanel(){
   return `<div class="bonus-box">
     <p class="bonus-note">Was wurde vor dem Aufdecken richtig genannt?</p>
     ${fields.map(k=>`<div class="bonus-line"><strong>${FIELD_NAMES[k]}</strong><div class="bonus-choices">
-      <button data-bonus="${k}" data-correct="yes" aria-label="${FIELD_NAMES[k]} richtig, ein Bonuspunkt" aria-pressed="${game.bonus[k]===true}">Richtig +1</button>
+      <button data-bonus="${k}" data-correct="yes" aria-label="${FIELD_NAMES[k]} richtig, ein Schrom" aria-pressed="${game.bonus[k]===true}">Richtig +1</button>
       <button data-bonus="${k}" data-correct="no" aria-label="${FIELD_NAMES[k]} nicht gewusst" aria-pressed="${game.bonus[k]===false}">Nicht gewusst</button>
     </div></div>`).join("")}
-    <p class="bonus-total" role="status">${earned} ${earned===1?"Bonuspunkt":"Bonuspunkte"} in dieser Runde</p>
+    <p class="bonus-total" role="status">${earned} ${earned===1?"Schrom":"Schrööm"} für Interpret und Titel</p>
     ${bonusComplete()?"":'<button class="btn sm ghost" id="noMoreBonus">Kein weiterer Treffer</button>'}
   </div>`;
 }
@@ -1934,7 +1937,7 @@ function renderGame(){
     if(i<Pl.cards.length){const c=Pl.cards[i];tl+=`<div class="tcard ${c===g.newCard?"new":""}"><div class="y">${c.y}</div><div class="t">${esc(c.t)}</div><div class="a">${esc(c.a)}</div></div>`;}
   }
   app.innerHTML=`
-    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel ${i===g.turn?"on":""}">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`)}<b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}${duel?" Punkten":""}${bonusEnabled&&!duel?`, ${p.kamelle} 🍬`:""}</span></div>`).join("")}</div>
+    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${i%2?"lila":"rot"} ${i===g.turn?"on":""}">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`,"",i)}<b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}${bonusEnabled?`, ${p.kamelle} 🍬`:""}</span></div>`).join("")}</div>
     <div class="turn-heading"><h2>${esc(Pl.name)} ist dran</h2><span>${mode.label}</span></div>
     <div class="stage">
       <div class="cardcol">
@@ -1944,7 +1947,7 @@ function renderGame(){
         ${below}
       </div>
       <div>
-        ${duel?`${g.phase==="place"?'<p class="answer-prompt">Interpret und Titel laut nennen. Dann gemeinsam auflösen.</p><button class="btn big" id="reveal">Aufdecken</button>':""}<div class="duel-board">${g.players.map(p=>`<div class="duel-score"><span>${esc(p.name)}</span><b>${p.bonusTotal} Punkte</b></div>`).join("")}</div>`:`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.length?(mode.fields.length===2?"Titel und Interpret":mode.fields.map(k=>FIELD_NAMES[k]).join(" und "))+" nennen – dann<br>einordnen. Richtig gibt ene Schrom!":"Einordnen. Richtig gibt ene Schrom!"}</p>`:""}<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`}
+        ${duel?`${g.phase==="place"?'<p class="answer-prompt">Interpret und Titel laut nennen. Dann gemeinsam auflösen.</p><button class="btn big" id="reveal">Aufdecken</button>':""}<div class="duel-board">${g.players.map(p=>`<div class="duel-score"><span>${esc(p.name)}</span><b>${p.bonusTotal} Punkte</b></div>`).join("")}</div>`:`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.length?(mode.fields.length===2?"Titel und Interpret":mode.fields.map(k=>FIELD_NAMES[k]).join(" und "))+" nennen – dann<br>einordnen. Jeder Treffer gibt ene Schrom!":"Einordnen. Richtig gibt ene Schrom!"}</p>`:""}<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`}
         <details class="box more" style="margin-top:14px"><summary>Kamelle eintauschen <small>${bonusEnabled?`${Pl.kamelle} 🍬 · `:""}${g.deck.length} im Stapel</small></summary>
           ${bonusEnabled?`<div class="item"><span>Karte überspringen <span class="mut">(3 🍬)</span></span><button class="btn sm ghost" id="skip" ${Pl.kamelle<3||g.phase!=="place"||!g.deck.length?"disabled":""}>Eintauschen</button></div>`:'<p class="hint">In „Nur das Jahr“ gibt es keine Kamelle.</p>'}
           ${playerAlternatives(s)}
@@ -1998,8 +2001,8 @@ function endGame(deckEmpty,winner){
   const highest=Math.max(...g.players.map(progressOf));
   const winners=winner?[winner]:g.players.filter(p=>progressOf(p)===highest);
   game=null;placeYT();game=g;
-  app.innerHTML=`<div class="end"><div class="end-deckel">${winners.map(p=>deckel(progressOf(p),esc(p.name))).join("")}</div><div class="hint">${deckEmpty?"Der Stapel ist leer.":"Deckel voll!"}</div><div class="big">${winners.map(p=>esc(p.name)).join(" & ")}</div><div style="font-weight:700;font-size:20px">${winners.length>1?"teilen sich den Sieg":"hat gewonnen!"}</div>
-  <div class="mini" style="justify-content:center;margin:18px 0 22px">${g.players.map(p=>`<span>${esc(p.name)}: <b>${progressOf(p)}</b> ${isDuel()?"Punkte":"Schrööm"}${!isDuel() && setup.mode!=="quiz"?`, ${p.bonusTotal} Bonuspunkte`:""}</span>`).join("")}</div>
+  app.innerHTML=`<div class="end"><div class="end-deckel">${winners.map(p=>deckel(progressOf(p),esc(p.name),"",g.players.indexOf(p))).join("")}</div><div class="hint">${deckEmpty?"Der Stapel ist leer.":"Deckel voll!"}</div><div class="big">${winners.map(p=>esc(p.name)).join(" & ")}</div><div style="font-weight:700;font-size:20px">${winners.length>1?"teilen sich den Sieg":"hat gewonnen!"}</div>
+  <div class="mini" style="justify-content:center;margin:18px 0 22px">${g.players.map(p=>`<span>${esc(p.name)}: <b>${progressOf(p)}</b> ${progressOf(p)===1?"Schrom":"Schrööm"}</span>`).join("")}</div>
   <div class="row" style="max-width:420px;margin:auto"><button class="btn" id="again">Noch eine Runde</button><button class="btn ghost" id="toSetup">Einstellungen</button></div>${donationFooter()}</div>`;
   $("#again").onclick=startGame;$("#toSetup").onclick=renderSetup;if($("#donate"))$("#donate").onclick=donate;
   app.focus({preventScroll:true});scrollTo(0,0);

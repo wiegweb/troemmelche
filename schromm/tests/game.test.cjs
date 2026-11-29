@@ -29,6 +29,11 @@ init('title');place(0);setBonus('t',true);assert.equal(game.players[0].kamelle,0
 init('quiz');place(0);setBonus('a',true);assert.equal(game.players[0].kamelle,0);assert(bonusComplete());nextTurn();assert.equal(game.turn,1);
 init('hoer');game.current.y=2020;place(0);assert.equal(game.lastOk,false);setBonus('a',true);setBonus('t',false);assert.equal(game.players[0].kamelle,1,'bonus despite wrong year');
 init('duel');setup.target=3;game.players[0].bonusTotal=2;place(0);assert.equal(game.phase,'place');revealDuel();setBonus('a',true);setBonus('t',false);nextTurn();assert.equal(result.winner.name,'A');
+init('hoer');assert.equal(progressOf(game.players[0]),0,'start card is no Schrom');place(1);setBonus('a',true);setBonus('t',true);assert.equal(progressOf(game.players[0]),3,'year + artist + title');
+init('artist');place(1);setBonus('t',true);assert.equal(progressOf(game.players[0]),2,'year + title');
+init('quiz');place(1);assert.equal(progressOf(game.players[0]),1,'year only');
+init('hoer');game.current.y=1990;place(1);setBonus('a',true);setBonus('t',false);assert.equal(progressOf(game.players[0]),1,'wrong year, artist right');
+init('hoer');result=null;game.players[0].cards.push(...Array.from({length:8},(_,i)=>song(2001+i)));game.current=song(2010);place(9);setBonus('a',true);setBonus('t',false);nextTurn();assert.equal(result.winner.name,'A','10 Schrööm wins');
 init('hoer');game.players[0].kamelle=2;skipSong();assert.equal(game.players[0].kamelle,2,'insufficient Kamelle');game.players[0].kamelle=4;game.players[0].bonusTotal=4;skipSong();assert.equal(game.players[0].kamelle,1);assert.equal(game.players[0].bonusTotal,4);
 init('duel');game.players[0].kamelle=3;skipSong();assert.equal(game.players[0].kamelle,0,'skip costs three in duel');init('quiz');game.players[0].kamelle=3;skipSong();assert.equal(game.players[0].kamelle,3,'no exchange in year-only mode');
 init('mix');game.deck=Array.from({length:6},(_,i)=>song(2000+i));let modes=[];for(let i=0;i<3;i++){draw();modes.push(game.roundMode)}assert.equal(new Set(modes).size,3);
@@ -37,7 +42,7 @@ const effects=[];celebrate=kind=>effects.push(kind);init('hoer');place(0);assert
 init('hoer');game.current.y=2020;place(0);assert.equal(effects.length,3,'wrong placement has no effect');
 setup.player='deezer';assert.equal(candidatesFor(song(2000))[0].type,'deezer');setup.player='itunes';assert.equal(candidatesFor(song(2000))[0].type,'itunes');setup.player='yt';assert.equal(candidatesFor({...song(2000),yt:['test-video1']})[0].type,'yt');
 P.mode='audio';audio.currentTime=30;audio.listeners.timeupdate();assert.equal(P.state,'ended','preview capped at 30 seconds');
-console.log('PASS: all six modes, per-field bonus, corrections, double clicks, supplied-field exclusion, mandatory scoring, wrong-year bonus, duel victory, three-Kamelle skip, preview choice/cap, reward effects, mix rotation, selected pool and reset');
+console.log('PASS: Schrööm scoring (year + hidden fields, first to 10), all six modes, per-field bonus, corrections, double clicks, supplied-field exclusion, mandatory scoring, wrong-year bonus, duel victory, three-Kamelle skip, preview choice/cap, reward effects, mix rotation, selected pool and reset');
 `,ctx);
 
 vm.runInContext(`(async()=>{
