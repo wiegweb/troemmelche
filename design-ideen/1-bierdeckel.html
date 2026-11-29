@@ -1,0 +1,50 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idee 1 – Bierdeckel</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;800&family=Barlow:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
+<style>
+:root{--blau:#1d3461;--blau2:#2b4a85;--gold:#e9b52f;--schaum:#fbf7ea;--deckel:#e4e8ee;--ink:#14213d;--mut:#5b6886}
+*{box-sizing:border-box;margin:0}body{background:#9aa6b8;font:16px/1.45 Barlow,sans-serif;color:var(--ink);display:flex;gap:28px;padding:28px;align-items:flex-start}
+.phone{width:390px;min-height:844px;background:var(--deckel);border-radius:28px;overflow:hidden;box-shadow:0 20px 40px #0003}
+header{background:var(--blau);color:#fff;padding:22px 20px 26px;position:relative}
+h1{font:800 46px/0.9 "Barlow Condensed";letter-spacing:-.5px}
+header p{color:#c9d4ea;margin-top:6px}
+.help{position:absolute;right:16px;top:18px;width:40px;height:40px;border-radius:50%;border:2px solid #fff6;background:none;color:#fff;font:700 20px Barlow}
+.glas{position:absolute;right:70px;top:16px;width:34px;height:62px;border:2px solid #fff8;border-top:0;border-radius:0 0 4px 4px;overflow:hidden}
+.glas i{position:absolute;bottom:0;left:0;right:0;height:78%;background:var(--gold)}.glas i:before{content:"";position:absolute;top:-8px;left:0;right:0;height:9px;background:var(--schaum)}
+main{padding:20px}
+.deckels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.deckel{aspect-ratio:1;border-radius:50%;background:#fff;border:6px solid var(--blau);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.deckel b{font:600 20px "Barlow Condensed"}.deckel .s{font:34px/1 "Caveat Brush";color:var(--blau2);letter-spacing:2px;margin-top:4px}
+.deckel.on{border-color:var(--gold);box-shadow:0 0 0 4px var(--blau)}
+.deckel small{color:var(--mut);font-size:13px}
+.add{font:600 15px Barlow;color:var(--blau);background:none;border:2px dashed var(--blau2);border-radius:999px;padding:10px;width:100%;margin-bottom:18px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--ink);font:800 28px "Barlow Condensed";padding:16px;box-shadow:0 5px 0 #b98a14}
+.row{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;border-bottom:1px solid #c5ccd8;font-weight:600}.row span{color:var(--mut);font-weight:400;font-size:14px}
+.sm{margin-top:22px}
+.tally{display:flex;gap:10px;margin-bottom:18px}.tally div{flex:1;background:#fff;border-radius:14px;padding:10px 12px}.tally div.on{outline:3px solid var(--gold)}
+.tally b{font:600 17px "Barlow Condensed"}.tally .s{font:26px/1 "Caveat Brush";color:var(--blau2)}
+h2{font:800 30px/1 "Barlow Condensed";margin-bottom:14px}
+.coaster{width:250px;height:250px;margin:6px auto 18px;border-radius:50%;background:var(--blau);display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
+.coaster:after{content:"";position:absolute;inset:12px;border:2px dashed #ffffff55;border-radius:50%}
+.coaster .q{font:800 110px/1 "Barlow Condensed";color:var(--gold)}
+.ctr{display:flex;justify-content:center;gap:18px;margin-bottom:16px}.ctr button{width:52px;height:52px;border-radius:50%;border:2px solid var(--blau);background:#fff;font-size:20px;color:var(--blau)}.ctr .p{width:68px;height:68px;background:var(--blau);color:var(--gold);font-size:26px}
+.prompt{color:var(--mut);margin-bottom:12px}
+.tl{display:flex;gap:8px;align-items:stretch}.slot{width:44px;border:2px dashed var(--blau2);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--blau);font-size:22px}
+.card{background:#fff;border-radius:14px;padding:10px 14px;text-align:center;border-bottom:4px solid var(--gold)}.card .y{font:800 34px/1 "Barlow Condensed";color:var(--blau)}.card .t{font-weight:600;font-size:14px}.card .a{font-size:12px;color:var(--mut)}
+</style></head><body>
+<div class="phone"><header><h1>Trömmelche</h1><p>Welche Session war dat noch ens?</p><div class="glas"><i></i></div><button class="help">?</button></header>
+<main>
+<div class="deckels"><div class="deckel on"><b>Reissdorf</b><small>Team 1</small></div><div class="deckel"><b>Früh</b><small>Team 2</small></div></div>
+<button class="add">+ Deckel für ein weiteres Team</button>
+<button class="btn">Opjepass!</button>
+<div class="sm"><div class="row">Spielart &amp; Ziel<span>Klassisch, 10 Karten</span></div><div class="row">Playerauswahl<span>YouTube</span></div><div class="row">Songauswahl<span>92 von 92</span></div></div>
+</main></div>
+<div class="phone"><header><h1>Trömmelche</h1><p>Reissdorf ist dran</p><div class="glas"><i style="height:40%"></i></div><button class="help">?</button></header>
+<main>
+<div class="tally"><div class="on"><b>Reissdorf</b><div class="s">||||  ||</div></div><div><b>Früh</b><div class="s">|||</div></div></div>
+<div class="coaster"><div class="q">?</div></div>
+<div class="ctr"><button>↺</button><button class="p">▶</button><button>↻</button></div>
+<p class="prompt">Titel und Interpret laut nennen, dann den Deckel einordnen.</p>
+<div class="tl"><div class="slot">+</div><div class="card"><div class="y">2017</div><div class="t">Liebe gewinnt</div><div class="a">Brings</div></div><div class="slot">+</div></div>
+</main></div>
+</body></html>
