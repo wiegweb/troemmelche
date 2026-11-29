@@ -7,7 +7,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <meta name="theme-color" content="#b3121f">
-<meta name="description" content="Welche Session war dat noch ens? Kölsche Songs hören, einordnen und Schrööm op d'r Deckel sammeln.">
+<meta name="description" content="Welche Session war dat noch ens? Kölsche Songs hören, raten und Schrööm sammeln.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -1032,16 +1032,16 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .hoerbar{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 6px}
 .glas-uhr{position:relative;flex:0 0 auto;padding-left:44px}
 .glas-uhr #cardGlas{height:128px;width:auto;display:block;filter:drop-shadow(0 3px 3px #5a1a1a44)}
-.glas-uhr .bonbon{position:absolute;left:0;top:var(--mark);transform:translateY(-50%);display:flex;align-items:center;transition:filter .3s,opacity .3s}
+.glas-uhr .bonbon{position:absolute;left:0;top:var(--mark);transform:translateY(-50%);display:flex;align-items:center;opacity:0;transition:filter .3s,opacity .3s}
+.glas-uhr.laeuft .bonbon{opacity:1}
 .glas-uhr .bonbon img{width:38px;height:auto}
-.glas-uhr .bonbon::after{content:"";width:10px;border-top:2px dashed var(--rot);margin-left:-2px}
-.glas-uhr .bonbon.weg{filter:grayscale(1);opacity:.4}
+.glas-uhr.laeuft .bonbon.weg{filter:grayscale(1);opacity:.4}
 .hoer-mitte{display:flex;flex-direction:column;align-items:center;gap:6px}
 .hoer-mitte .controls{margin:0}
 .uhr{font:800 34px/1 var(--dsp);color:var(--rot);font-variant-numeric:tabular-nums}
 .hoerbar:has(.glas-uhr.jesaat) .uhr::before{content:"✓ "}
 .kamelle-skip{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0;padding:10px 14px;border:2px dashed var(--rot);border-radius:12px;background:#fff;color:var(--rot);font:700 16px Barlow}
-.kamelle-skip span{display:flex;margin-right:12px}.kamelle-skip img{width:40px;margin-right:-12px}
+.kamelle-skip small{font-weight:500;opacity:.8}
 .deckel-wrap{position:relative;display:flex;justify-content:center;width:100%}
 .kamelle-stapel{position:absolute;right:2px;bottom:-4px;display:flex;align-items:center;pointer-events:none}
 .kamelle-stapel img{width:40px;height:auto;margin-left:-24px;transform:rotate(var(--r));filter:drop-shadow(0 1px 1px #0004)}
@@ -1130,7 +1130,7 @@ const RULES = [
   "<strong>Schrööm sammeln.</strong> Jedes Team hat einen Deckel. Jeder Treffer ist <b>1 Schrom</b>. Wer zuerst <b>10 Schrööm</b> hat, gewinnt.",
   "<strong>Was geraten wird.</strong> Je nach Spielart Jahr, Interpret und/oder Titel. Was auf der Karte steht, zählt nicht.",
   "<strong>Han ich jesaat!</strong> Antwort laut rufen und tippen. Der Song läuft weiter. Bei „Nur das Jahr“ zählt das Tippen auf die Lücke.",
-  "<strong>Kamelle verdienen.</strong> Vor dem 🍬 am Kölschglas jesaat und alles richtig: <b>1 Kamelle</b>. Bei einer Sache 8 Sekunden, bei zwei oder drei 15 Sekunden.",
+  "<strong>Kamelle verdienen.</strong> Gesagt, bevor das Kölsch unter die Kamelle sinkt, und alles richtig: <b>1 Kamelle</b>. Bei einer Sache 8 Sekunden, bei zwei oder drei 15 Sekunden.",
   "<strong>Kamelle einsetzen.</strong> <b>2 Kamelle</b> überspringen einen Song."
 ];
 
@@ -1730,6 +1730,7 @@ function updatePlayerUI(){
     if(P.mode==="audio" && st==="playing") lab.textContent = "läuft · "+playingSource()+" (max. 30 Sekunden)";
   }
   
+  setGlas();
 }
 function placeYT(){
   const slot = $("#cardSlot");
@@ -1763,11 +1764,12 @@ function setGlas(){
   const el=$("#cardGlas"); if(!el) return;
   if(glasUhr.song!==(game&&game.current)){ glasUhr.song=game&&game.current; glasUhr.ms=0; }
   const i=Math.min(9,Math.floor(glasUhr.ms/1000/GLAS_SEK*10));
-  const src=`img/glas-${i}.webp`; if(!el.src.endsWith(src)) el.src=src;
-  const box=el.closest(".glas-uhr"); if(!box) return;
+  const src=`img/glas-${i}.webp`; if(!String(el.src||"").endsWith(src)) el.src=src;
+  const box=el.closest?.(".glas-uhr"); if(!box) return;
   const t=game&&game.saidMs!=null?game.saidMs:glasUhr.ms, z=$("#uhrZeit"), bb=$("#bonbon");
   if(z){const s=Math.floor(t/1000);z.textContent=`0:${String(Math.min(59,s)).padStart(2,"0")}`;}
   box.classList.toggle("jesaat",!!game&&game.saidMs!=null);
+  box.classList.toggle("laeuft",!!game&&game.saidMs==null&&P.state==="playing");
   if(bb) bb.classList.toggle("weg",t>kamelleLimit());
 }
 setInterval(()=>{
@@ -1787,7 +1789,6 @@ function renderSetup(){
   <div class="setup" id="setupRoot">
     <div class="stack">
       <div class="box">
-        <label class="l">Wer kritt ene Deckel?</label>
         <div class="stepper"><button id="minus" aria-label="Weniger Teams" ${n<=1?"disabled":""}>−</button><b>${n}</b><button id="plus" aria-label="Mehr Teams" ${n>=6?"disabled":""}>+</button><span class="hint" style="margin-left:auto">bis zu 6 Teams</span></div>
         <div class="chips" style="margin-top:14px">${Object.entries(THEMES).map(([k,t])=>`<button class="chip ${setup.theme===k?"on":""}" data-th="${k}">${t.label}</button>`).join("")}</div>
         <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name team-${teamFarbe(i)}">${deckel(0,"","",i)}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
@@ -1797,7 +1798,7 @@ function renderSetup(){
       <details class="box" id="dOpts" ${setupOpen.opts?"open":""}><summary>Spielart <small>${MODES[setup.mode].label}</small></summary>
         <div class="mode-grid" id="modeSeg">${Object.entries(MODES).map(([key,mode])=>`<button data-m="${key}" aria-pressed="${setup.mode===key}" class="${setup.mode===key?"on":""}">${mode.label}</button>`).join("")}</div>
         <p class="hint">${MODES[setup.mode].hint}</p>
-        <p class="hint">Wer zuerst 10 Schrööm op d'r Deckel hät, gewinnt. ${valid} Songs im Stapel.</p>
+        <p class="hint">Wer zuerst 10 Schrööm hat, gewinnt. ${valid} Songs im Stapel.</p>
       </details>
       <details class="box" id="dMusic" ${setupOpen.music?"open":""}><summary>Playerauswahl <small>${PLAYERS[setup.player].name}</small></summary>
         ${renderPlayerSelection()}
@@ -1945,9 +1946,9 @@ function bonusPanel(){
   const lines=fields.map(k=>{const on=g.bonus[k]===true;return `<button class="check-line ${on?"on":""}" data-toggle="${k}" aria-pressed="${on}"><span>${FIELD_NAMES[k]}</span><b>${on?"✓ richtig":"Richtig? Antippen"}</b></button>`;}).join("");
   let k;
   if(g.saidMs==null) k=`<p class="kamelle-note">Kein „Han ich jesaat!“, keine Kamelle.</p>`;
-  else if(g.saidMs>kamelleLimit()) k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden jesaat. Für eine Kamelle zu langsam.</p>`;
-  else if(kamelleVerdient()) k=`<p class="kamelle-note win">Nach ${sek(g.saidMs)} Sekunden jesaat und alles richtig: 🍬 1 Kamelle!</p>`;
-  else k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden jesaat. Kamelle gibt es nur, wenn alles richtig ist.</p>`;
+  else if(g.saidMs>kamelleLimit()) k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden gesagt. Für eine Kamelle zu langsam.</p>`;
+  else if(kamelleVerdient()) k=`<p class="kamelle-note win">Nach ${sek(g.saidMs)} Sekunden gesagt und alles richtig: 🍬 1 Kamelle!</p>`;
+  else k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden gesagt. Kamelle gibt es nur, wenn alles richtig ist.</p>`;
   return `<div class="bonus-box"><p class="bonus-note">${fields.length?"Was habt ihr richtig gesagt?":"Auswertung"}</p>${yearLine}${lines}${k}</div>`;
 }
 function renderGame(){
@@ -1964,7 +1965,7 @@ function renderGame(){
   if(g.phase==="result"){
     below+=bonusPanel();
     const n=roundSchroem();
-    below+=`<button class="btn big" id="next">${n?`${n} ${n===1?"Schrom":"Schrööm"} op d'r Deckel`:"Nix op d'r Deckel. Weiter"}</button>`;
+    below+=`<button class="btn big" id="next">${n?`${n} ${n===1?"Schrom":"Schrööm"} eintragen`:"Weiter"}</button>`;
   }
   let tl="";
   if(!duel) for(let i=0;i<=Pl.cards.length;i++){
@@ -1973,7 +1974,7 @@ function renderGame(){
     if(i<Pl.cards.length){const c=Pl.cards[i];tl+=`<div class="tcard ${c===g.newCard?"new":""}"><div class="y">${c.y}</div><div class="t">${esc(c.t)}</div><div class="a">${esc(c.a)}</div></div>`;}
   }
   app.innerHTML=`
-    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${teamFarbe(i)} ${i===g.turn?"on":""}"><span class="deckel-wrap">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`,"",i)}${kamelleStapel(p.kamelle)}</span><b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}</span></div>`).join("")}</div>
+    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${teamFarbe(i)} ${i===g.turn?"on":""}"><span class="deckel-wrap">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`,"",i)}</span><b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}</span></div>`).join("")}</div>
     <div class="turn-heading"><h2>${esc(Pl.name)} ist dran</h2><span>${mode.label}</span></div>
     <div class="stage">
       <div class="cardcol">
@@ -1983,13 +1984,13 @@ function renderGame(){
           <div class="hoer-mitte">${g.phase==="place"?'<span class="uhr" id="uhrZeit" aria-label="Hörzeit">0:00</span>':""}<div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div></div>
         </div>
         <div class="status" id="pStatus" role="status"></div>
-        ${g.phase==="place"&&g.roundMode!=="quiz"?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Jesaat nach ${Math.max(1,Math.floor(g.saidMs/1000))} Sekunden. Song läuft weiter.</div>`):""}
-        ${g.phase==="place"&&Pl.kamelle>=KAMELLE_SKIP&&g.deck.length?`<button class="kamelle-skip" id="skip"><span><img src="img/kamelle.webp" alt=""><img src="img/kamelle.webp" alt=""></span>${KAMELLE_SKIP} Kamelle: Song överspringe</button>`:""}
+        ${g.phase==="place"&&g.roundMode!=="quiz"?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Nach ${Math.max(1,Math.floor(g.saidMs/1000))} Sekunden gesagt. Der Song läuft weiter.</div>`):""}
+        ${g.phase==="place"&&Pl.kamelle>=KAMELLE_SKIP&&g.deck.length?`<button class="kamelle-skip" id="skip">Song überspringen <small>(${KAMELLE_SKIP} von ${Pl.kamelle} Kamelle)</small></button>`:""}
         ${g.phase==="place"&&!store.get("kamelleTipp")?`<div class="tipp" role="note"><b>Schnell sein lohnt sich.</b> ${g.roundMode==="quiz"?"Tippt im Zeitstrahl auf die Lücke":"Ruft eure Antwort und tippt „Han ich jesaat!“"}. Seid ihr fertig, bevor das Kölsch unter die Kamell sinkt, und liegt alles richtig, gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song.<button class="text-button" id="tippOk">Alles klar</button></div>`:""}
         ${below}
       </div>
       <div>
-        ${duel?`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.map(k=>FIELD_NAMES[k]).join(" und ")} laut nennen, dann aufdecken.</p><button class="btn big ghost" id="reveal">Aufdecken</button>`:""}`:`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.length?"Interpret und Titel laut nennen, dann das Jahr einordnen. Jeder Treffer gibt ene Schrom.":"Das Jahr einordnen. Richtig gibt ene Schrom."}</p>`:""}<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`}
+        ${duel?`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.map(k=>FIELD_NAMES[k]).join(" und ")} laut nennen, dann aufdecken.</p><button class="btn big ghost" id="reveal">Aufdecken</button>`:""}`:`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.length?"Interpret und Titel laut nennen, dann das Jahr einordnen. Jeder Treffer gibt einen Schrom.":"Das Jahr einordnen. Richtig gibt einen Schrom."}</p>`:""}<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`}
         <details class="box more" style="margin-top:14px"><summary>Andere Wiedergabe <small>${g.deck.length} Songs im Stapel</small></summary>
           ${playerAlternatives(s)}
           ${g.phase==="result" && P.title?`<p class="hint">Gespielt: ${esc(P.title)}${P.link?` · <a href="${esc(P.link)}" target="_blank" rel="noopener">öffnen</a>`:""}</p>`:""}
