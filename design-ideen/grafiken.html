@@ -2,17 +2,17 @@
 <title>Schrööm Grafiken</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&family=Caveat+Brush&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
 <style>
-:root{--blau:#1d3461;--gold:#e9b52f;--ink:#14213d;--mut:#5b6886;--rot:#b3121f}
+:root{--blau:#b3121f;--gold:#ffffff;--ink:#2a1214;--mut:#7a5a5d;--rot:#b3121f}
 *{box-sizing:border-box;margin:0}
-body{background:#c9ced8;font:16px/1.45 Barlow,sans-serif;color:var(--ink);padding:28px;display:grid;grid-template-columns:repeat(2,420px);gap:28px}
+body{background:#f3dcdc;font:16px/1.45 Barlow,sans-serif;color:var(--ink);padding:28px;display:grid;grid-template-columns:repeat(2,420px);gap:28px}
 .tile{background:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .tile p{font:600 15px Barlow;color:var(--mut)}
 .wide{grid-column:span 2}
-.phone{width:390px;background:#e4e8ee;border-radius:28px;overflow:hidden}
+.phone{width:390px;background:#fff;border-radius:28px;overflow:hidden}
 .phone header{background:var(--blau);padding:16px 18px;display:flex;align-items:center;gap:12px}
 .phone main{padding:18px}
 .row{display:flex;gap:14px}
-.ctr{display:flex;justify-content:center;gap:18px;margin:14px 0}.ctr button{width:52px;height:52px;border-radius:50%;border:2px solid var(--blau);background:#fff;font-size:20px;color:var(--blau)}.ctr .p{width:68px;height:68px;background:var(--blau);color:var(--gold);font-size:26px}
+.ctr{display:flex;justify-content:center;gap:18px;margin:14px 0}.ctr button{width:52px;height:52px;border-radius:50%;border:2px solid var(--blau);background:#fff;font-size:20px;color:var(--blau)}.ctr .p{width:68px;height:68px;background:var(--blau);color:#fff;font-size:26px}
 .lbl{font:600 18px "Barlow Condensed";text-align:center}
 </style></head><body>
 
@@ -30,13 +30,13 @@ body{background:#c9ced8;font:16px/1.45 Barlow,sans-serif;color:var(--ink);paddin
  <symbol id="deckel" viewBox="0 0 200 200">
   <circle cx="100" cy="100" r="97" fill="#f6f3ea" filter="url(#pappe)"/>
   <circle cx="100" cy="100" r="97" fill="none" stroke="#d9d3c4" stroke-width="2"/>
-  <circle cx="100" cy="100" r="88" fill="none" stroke="#1d3461" stroke-width="3"/>
-  <circle cx="100" cy="100" r="83" fill="none" stroke="#1d3461" stroke-width="1"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#b3121f" stroke-width="3"/>
+  <circle cx="100" cy="100" r="83" fill="none" stroke="#b3121f" stroke-width="1"/>
   <g filter="url(#fleck)"><circle cx="78" cy="72" r="36" fill="url(#ring)"/><circle cx="128" cy="122" r="35" fill="url(#ring)" opacity=".7"/></g>
  </symbol>
 
  <!-- Schrom: ein Strich -->
- <symbol id="schrom" viewBox="0 0 10 50"><path d="M5 3 C4.5 18 5.8 32 4.6 47" stroke="#1d3461" stroke-width="5.5" stroke-linecap="round" fill="none"/></symbol>
+ <symbol id="schrom" viewBox="0 0 10 50"><path d="M5 3 C4.5 18 5.8 32 4.6 47" stroke="#b3121f" stroke-width="5.5" stroke-linecap="round" fill="none"/></symbol>
 </defs>
 </svg>
 
@@ -47,7 +47,7 @@ body{background:#c9ced8;font:16px/1.45 Barlow,sans-serif;color:var(--ink);paddin
  <ellipse cx="150" cy="112" rx="140" ry="82" fill="#fff" stroke="#b3121f" stroke-width="5"/>
  <ellipse cx="150" cy="112" rx="128" ry="70" fill="#b3121f"/>
  <!-- drei Kronen -->
- <g fill="#e9b52f" stroke="#8a6410" stroke-width="1.2">
+ <g fill="#b3121f" stroke="#7d0b14" stroke-width="1.2">
   <g transform="translate(103 8)"><path d="M0 22 L3 6 L9 14 L14 2 L19 14 L25 6 L28 22Z"/><rect x="0" y="22" width="28" height="5"/></g>
   <g transform="translate(136 2)"><path d="M0 22 L3 6 L9 14 L14 2 L19 14 L25 6 L28 22Z"/><rect x="0" y="22" width="28" height="5"/></g>
   <g transform="translate(169 8)"><path d="M0 22 L3 6 L9 14 L14 2 L19 14 L25 6 L28 22Z"/><rect x="0" y="22" width="28" height="5"/></g>
@@ -93,10 +93,10 @@ body{background:#c9ced8;font:16px/1.45 Barlow,sans-serif;color:var(--ink);paddin
  <use href="#deckel" width="200" height="200"/>
  <g transform="translate(46 70)">
   <use href="#schrom" x="0" width="10" height="50"/><use href="#schrom" x="11" width="10" height="50"/><use href="#schrom" x="22" width="10" height="50"/><use href="#schrom" x="33" width="10" height="50"/>
-  <path d="M-4 40 L48 8" stroke="#1d3461" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-4 40 L48 8" stroke="#b3121f" stroke-width="5" stroke-linecap="round"/>
   <use href="#schrom" x="62" width="10" height="50"/><use href="#schrom" x="74" width="10" height="50"/>
  </g>
- <text x="100" y="150" text-anchor="middle" font-family="Caveat Brush" font-size="22" fill="#1d3461" transform="rotate(-6 100 150)">10 Mark 80</text>
+ <text x="100" y="150" text-anchor="middle" font-family="Caveat Brush" font-size="22" fill="#b3121f" transform="rotate(-6 100 150)">10 Mark 80</text>
 </svg>
 <p>Deckel mit 7 Schrööm, Glasabdrücke, Köbes-Notiz</p>
 </div>
@@ -114,13 +114,13 @@ body{background:#c9ced8;font:16px/1.45 Barlow,sans-serif;color:var(--ink);paddin
 <div class="tile wide">
 <div class="row">
 <div class="phone"><header>
- <svg viewBox="0 0 300 200" width="96"><ellipse cx="150" cy="112" rx="140" ry="82" fill="#fff"/><ellipse cx="150" cy="112" rx="128" ry="70" fill="#b3121f"/><text font-family="Playfair Display" font-style="italic" font-weight="900" font-size="58" fill="#fff" text-anchor="middle" x="150" y="132">Schrööm</text></svg>
+ <svg viewBox="0 0 300 200" width="96"><ellipse cx="150" cy="112" rx="140" ry="82" fill="#fff"/><ellipse cx="150" cy="112" rx="128" ry="70" fill="#b3121f" stroke="#fff" stroke-width="6"/><text font-family="Playfair Display" font-style="italic" font-weight="900" font-size="58" fill="#fff" text-anchor="middle" x="150" y="132">Schrööm</text></svg>
  <div style="color:#fff;font:600 15px Barlow">Reissdorf ist dran</div>
  <svg viewBox="0 0 240 240" width="50" style="margin-left:auto"><circle cx="120" cy="120" r="112" fill="url(#blech)"/><g fill="url(#bier)"><circle cx="120" cy="31" r="22"/><circle cx="209" cy="120" r="22"/><circle cx="31" cy="120" r="22"/></g><circle cx="120" cy="209" r="22" fill="none" stroke="#6f7884" stroke-width="4" stroke-dasharray="6 6"/><circle cx="120" cy="120" r="26" fill="url(#blech)" stroke="#6f7884" stroke-width="3"/></svg>
 </header>
 <main>
  <div class="row" style="justify-content:center;gap:24px">
-  <div><svg viewBox="0 0 200 200" width="140"><use href="#deckel" width="200" height="200"/><g transform="translate(62 72)"><use href="#schrom" x="0" width="10" height="50"/><use href="#schrom" x="12" width="10" height="50"/><use href="#schrom" x="24" width="10" height="50"/><use href="#schrom" x="40" width="10" height="50"/><use href="#schrom" x="52" width="10" height="50"/></g><circle cx="100" cy="100" r="96" fill="none" stroke="#e9b52f" stroke-width="5"/></svg><div class="lbl">Reissdorf</div></div>
+  <div><svg viewBox="0 0 200 200" width="140"><use href="#deckel" width="200" height="200"/><g transform="translate(62 72)"><use href="#schrom" x="0" width="10" height="50"/><use href="#schrom" x="12" width="10" height="50"/><use href="#schrom" x="24" width="10" height="50"/><use href="#schrom" x="40" width="10" height="50"/><use href="#schrom" x="52" width="10" height="50"/></g><circle cx="100" cy="100" r="96" fill="none" stroke="#b3121f" stroke-width="6"/></svg><div class="lbl">Reissdorf</div></div>
   <div style="opacity:.75"><svg viewBox="0 0 200 200" width="140"><use href="#deckel" width="200" height="200"/><g transform="translate(76 72)"><use href="#schrom" x="0" width="10" height="50"/><use href="#schrom" x="14" width="10" height="50"/><use href="#schrom" x="28" width="10" height="50"/></g></svg><div class="lbl">Früh</div></div>
  </div>
  <div class="ctr"><button>↺</button><button class="p">▶</button><button>↻</button></div>
