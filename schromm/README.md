@@ -2,22 +2,31 @@
 
 Welche Session war dat noch ens?
 
-Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel, Team 1 mit rotem, Team 2 mit lila Rand (danach im Wechsel). Je nach Modus gibt es einen Schrom (Strich) für das richtig eingeordnete Jahr sowie für den richtig genannten Interpreten und Titel. Wer zuerst 10 Schrööm hat, gewinnt. Auf der Rätselkarte steht ein Kölsch als Hör-Uhr: Jeder Song bringt ein volles Glas, das sich während 30 Sekunden Wiedergabe leert. Leer heißt: raten!
+Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel, Team 1 mit rotem, Team 2 mit lila Rand (danach im Wechsel). Jeder Treffer ist ein Schrom (Strich), mehrere sind Schrööm. Wer zuerst 10 Schrööm hat, gewinnt.
 
-Statische Website: alles liegt in `index.html` plus Grafiken in `img/`. Spiellogik, Modi und Songliste stammen aus Trömmelche.
+Statische Website: alles liegt in `index.html` plus Grafiken in `img/`.
 
-## Wertung
+## Spielarten
 
-| Modus | Schrööm pro Song |
-| --- | --- |
-| Klassisch | Jahr, Interpret, Titel (bis 3) |
-| Nur Titel raten | Jahr, Titel (bis 2) |
-| Nur Interpret raten | Jahr, Interpret (bis 2) |
-| Mix | wechselt |
-| Nur das Jahr | Jahr (1) |
-| Ohne Zeitstrahl | Interpret, Titel (bis 2) |
+| Spielart | Steht da | Raten | Schrööm pro Song |
+| --- | --- | --- | --- |
+| Klassisch | nichts | Jahr, Interpret, Titel | bis 3 |
+| Song erkennen | nichts | Interpret, Titel | bis 2 |
+| Titel raten | Interpret | Titel | 1 |
+| Interpret raten | Titel | Interpret | 1 |
+| Nur das Jahr | Interpret, Titel | Jahr | 1 |
+| Mix | wechselt zwischen Klassisch, Titel raten, Interpret raten | | |
 
-Die Startkarte zählt nicht. Jeder Treffer bei Interpret oder Titel gibt zusätzlich 1 Kamelle; 3 Kamelle überspringen einen Song.
+Den Zeitstrahl gibt es nur, wenn das Jahr geraten wird. Die Startkarte zählt nicht.
+
+## Kamelle und Hör-Uhr
+
+Auf der Rätselkarte steht ein Kölsch. Jeder Song bringt ein volles Glas, das sich während 30 Sekunden Wiedergabe leert; darunter laufen die Sekunden mit.
+
+- Antwort rufen und **„Han ich jesaat!“** tippen. Der Song läuft weiter, Uhr und Knopf zeigen den Zeitpunkt. Bei „Nur das Jahr“ zählt das Tippen auf die Lücke.
+- Vor dem 🍬 am Glas jesaat und **alles** richtig: 1 Kamelle. Grenze: 8 Sekunden bei einer Sache, 15 Sekunden bei zwei oder drei.
+- **2 Kamelle** überspringen einen Song.
+- Beim ersten Spiel erklärt ein Hinweis das einmal.
 
 ## Grafiken
 

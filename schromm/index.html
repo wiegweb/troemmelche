@@ -1029,12 +1029,26 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .end-deckel{display:flex;justify-content:center;gap:12px;margin:8px 0 10px}.end-deckel .deckel{width:180px}
 .donation-footer{border-top-color:var(--rot)}
 @media(max-width:420px){.schrom-logo{width:110px}.schrom-claim{font-size:15px}.schrom-glas{height:56px}}
-.card.mystery{padding-right:84px}
 .glas-uhr{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
 .glas-uhr img{height:150px;width:auto;filter:drop-shadow(0 2px 3px #0005)}
-.glas-uhr span{font:700 12px Barlow;color:#fff;opacity:0;transition:opacity .3s}
-.glas-uhr.leer span{opacity:1}
-.card.mystery:has(.glas-uhr) .q,.card.mystery:has(.glas-uhr) .eq{margin-left:84px}
+.card:has(.glas-uhr){padding-right:84px}
+.glas-uhr .uhr{font:700 15px Barlow;color:#fff;font-variant-numeric:tabular-nums}
+.card.shown .glas-uhr .uhr{color:var(--rot)}
+.glas-uhr .bonbon{position:absolute;left:-26px;top:var(--mark);font-style:normal;font-size:20px;transform:translateY(-50%);transition:filter .3s,opacity .3s}
+.glas-uhr .bonbon::after{content:"";position:absolute;left:22px;top:50%;width:12px;border-top:2px dashed #fff}
+.card.shown .glas-uhr .bonbon::after{border-color:var(--rot)}
+.glas-uhr .bonbon.weg{filter:grayscale(1);opacity:.45}
+.glas-uhr.jesaat .uhr::before{content:"✓ "}
+.btn.said{margin:10px 0 4px;background:#fff;color:var(--rot);border:3px solid var(--rot);box-shadow:inset 0 -4px 0 var(--line)}
+.said-done{margin:10px 0 4px;padding:14px;border-radius:12px;background:var(--rot);color:#fff;font-weight:700;text-align:center}
+.tipp{margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--tint);border:1px solid var(--line);font-size:14px;line-height:1.45}
+.tipp .text-button{display:block;margin-top:4px;padding-left:0}
+.check-line{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;margin:6px 0;border:2px solid var(--line);border-radius:12px;background:#fff;font:600 16px Barlow;text-align:left}
+.check-line b{font-weight:600;color:var(--mut)}
+.check-line.on{border-color:var(--rot)}.check-line.on b{color:var(--rot)}
+.check-line.fix{cursor:default}
+.kamelle-note{font-size:14px;color:var(--mut);margin:10px 0}.kamelle-note.win{color:var(--rot);font-weight:700}
+.bonus-box{border-top:0}
 @media(max-width:380px){.glas-uhr img{height:120px}}
 @media(prefers-reduced-motion:reduce){.tdeckel,.tdeckel .deckel{transition:none}}
 .team-rot{--team:var(--rot)}.team-lila{--team:var(--lila)}
@@ -1105,28 +1119,35 @@ const DONATE_URL  = "";   // ← hier später den Spendenlink eintragen, z. B. "
 const PLAY_SECONDS = 90;
 
 const RULES = [
-  "<strong>Schrööm sammeln.</strong> Jedes Team hat einen Deckel. Wer zuerst <b>10 Schrööm</b> hat, gewinnt.",
-  "<strong>Hören & raten.</strong> Reihum auf einem Gerät spielen. Verdeckten Titel oder Interpreten laut nennen.",
-  "<strong>Jahr einordnen.</strong> Auf eine Lücke im Zeitstrahl tippen. Richtig? Karte behalten und <b>1 Schrom</b>. Gleiche Jahre dürfen nebeneinander liegen. Es zählt das Erscheinungsjahr.",
-  "<strong>Interpret und Titel.</strong> Nach dem Aufdecken jeden richtigen Tipp bestätigen: je <b>1 Schrom + 1 Kamelle</b>, auch bei falschem Jahr. Vorgegebene Angaben zählen nicht.",
-  "<strong>Kamelle einsetzen.</strong> <b>3 Kamelle</b> überspringen einen Song. Eure Schrööm bleiben."
+  "<strong>Schrööm sammeln.</strong> Jedes Team hat einen Deckel. Jeder Treffer ist <b>1 Schrom</b>. Wer zuerst <b>10 Schrööm</b> hat, gewinnt.",
+  "<strong>Was geraten wird.</strong> Je nach Spielart Jahr, Interpret und/oder Titel. Was auf der Karte steht, zählt nicht.",
+  "<strong>Han ich jesaat!</strong> Antwort laut rufen und tippen. Der Song läuft weiter. Bei „Nur das Jahr“ zählt das Tippen auf die Lücke.",
+  "<strong>Kamelle verdienen.</strong> Vor dem 🍬 am Kölschglas jesaat und alles richtig: <b>1 Kamelle</b>. Bei einer Sache 8 Sekunden, bei zwei oder drei 15 Sekunden.",
+  "<strong>Kamelle einsetzen.</strong> <b>2 Kamelle</b> überspringen einen Song."
 ];
 
 const MODES = {
-  hoer:{label:"Klassisch",hint:"Bis zu 3 Schrööm pro Song: Jahr, Interpret und Titel.",fields:["a","t"]},
-  quiz:{label:"Nur das Jahr",hint:"Interpret und Titel sind sichtbar. 1 Schrom fürs richtige Jahr.",fields:[]},
-  artist:{label:"Nur Titel raten",hint:"Interpret ist vorgegeben. Bis zu 2 Schrööm: Jahr und Titel.",fields:["t"]},
-  title:{label:"Nur Interpret raten",hint:"Titel ist vorgegeben. Bis zu 2 Schrööm: Jahr und Interpret.",fields:["a"]},
-  mix:{label:"Mix",hint:"Klassisch, Nur Titel raten und Nur Interpret raten wechseln von Song zu Song.",fields:[]},
-  duel:{label:"Ohne Zeitstrahl",hint:"Ohne Jahr. Bis zu 2 Schrööm: Interpret und Titel.",fields:["a","t"]}
+  hoer:{label:"Klassisch",hint:"Jahr einordnen, Interpret und Titel nennen. Bis zu 3 Schrööm pro Song.",fields:["a","t"],timeline:true},
+  duel:{label:"Song erkennen",hint:"Interpret und Titel nennen, ohne Jahr. Bis zu 2 Schrööm pro Song.",fields:["a","t"],timeline:false},
+  artist:{label:"Titel raten",hint:"Der Interpret steht da. Titel nennen: 1 Schrom.",fields:["t"],timeline:false},
+  title:{label:"Interpret raten",hint:"Der Titel steht da. Interpret nennen: 1 Schrom.",fields:["a"],timeline:false},
+  quiz:{label:"Nur das Jahr",hint:"Interpret und Titel stehen da. Jahr einordnen: 1 Schrom.",fields:[],timeline:true},
+  mix:{label:"Mix",hint:"Klassisch, Titel raten und Interpret raten wechseln von Song zu Song.",fields:[],timeline:true}
 };
 const FIELD_NAMES = {a:"Interpret",t:"Titel"};
+const KAMELLE_SKIP = 2;
 const roundMode = () => MODES[game?.roundMode || setup.mode] || MODES.hoer;
 const isDuel = () => setup.mode === "duel";
 const SCHROEM_ZIEL = 10;
 // Schrööm: je richtig eingeordnetem Jahr 1 (Startkarte zählt nicht) plus je richtig genanntem verdeckten Interpret/Titel 1
-const progressOf = p => isDuel() ? p.bonusTotal : Math.max(0,p.cards.length-1) + p.bonusTotal;
-const bonusComplete = () => !game || roundMode().fields.every(k=>typeof game.bonus[k]==="boolean");
+const progressOf = p => (p.yearHits||0) + p.bonusTotal;
+const hasTimeline = () => !!roundMode().timeline;
+// Kamelle: "Han ich jesaat!" vor der Grenze gedrückt und alles richtig → 1 Kamelle
+const kamelleLimit = () => (roundMode().fields.length + (hasTimeline()?1:0)) <= 1 ? 8000 : 15000;
+const allesRichtig = () => !!game && roundMode().fields.every(k=>game.bonus[k]===true) && (!hasTimeline() || game.lastOk===true);
+const kamelleVerdient = () => !!game && game.saidMs!=null && game.saidMs<=kamelleLimit() && allesRichtig();
+const roundSchroem = () => !game ? 0 : (hasTimeline()&&game.lastOk?1:0) + roundMode().fields.filter(k=>game.bonus[k]===true).length;
+const bonusComplete = () => true;
 
 const THEMES = {
   koelsch:{ label:"Kölsch",      names:["Reissdorf","Früh","Gaffel","Sion","Peters","Mühlen"] },
@@ -1728,7 +1749,11 @@ function setGlas(){
   if(glasUhr.song!==(game&&game.current)){ glasUhr.song=game&&game.current; glasUhr.ms=0; }
   const i=Math.min(9,Math.floor(glasUhr.ms/1000/GLAS_SEK*10));
   const src=`img/glas-${i}.webp`; if(!el.src.endsWith(src)) el.src=src;
-  el.closest(".glas-uhr")?.classList.toggle("leer",i>=9);
+  const box=el.closest(".glas-uhr"); if(!box) return;
+  const t=game&&game.saidMs!=null?game.saidMs:glasUhr.ms, z=$("#uhrZeit"), bb=$("#bonbon");
+  if(z){const s=Math.floor(t/1000);z.textContent=`0:${String(Math.min(59,s)).padStart(2,"0")}`;}
+  box.classList.toggle("jesaat",!!game&&game.saidMs!=null);
+  if(bb) bb.classList.toggle("weg",t>kamelleLimit());
 }
 setInterval(()=>{
   const now=Date.now(), dt=glasUhr.last?now-glasUhr.last:0; glasUhr.last=now;
@@ -1886,7 +1911,7 @@ function startGame(){
   const pool = shuffle(songs.filter(s=>s.enabled!==false && s.a && s.t && validYear(s.y)).map(s=>({...s,y:+s.y})));
   if(!names.length){ toast("Mindestens ein Team, bitte."); return; }
   if(pool.length < names.length+3){ toast("Bitte mehr Songs auswählen."); return; }
-  game = { players:names.map(name=>({name,cards:isDuel()?[]:[pool.pop()],kamelle:0,bonusTotal:0})),deck:pool,turn:0,current:null,phase:"draw",lastSlot:null,lastOk:null,newCard:null,bonus:{},modeBag:[] };
+  game = { players:names.map(name=>({name,cards:MODES[setup.mode].timeline?[pool.pop()]:[],kamelle:0,bonusTotal:0,yearHits:0})),deck:pool,turn:0,current:null,phase:"draw",lastSlot:null,lastOk:null,newCard:null,bonus:{},modeBag:[] };
   $("#btnNew").style.display="";
   draw();
 }
@@ -1895,26 +1920,23 @@ function draw(){
   if(!game.deck.length) return endGame(true);
   if(setup.mode==="mix" && !game.modeBag.length) game.modeBag=shuffle(["hoer","artist","title"]);
   game.roundMode=setup.mode==="mix"?game.modeBag.pop():setup.mode;
-  Object.assign(game,{current:game.deck.pop(),phase:"place",lastSlot:null,lastOk:null,bonus:{},newCard:null});
+  Object.assign(game,{current:game.deck.pop(),phase:"place",lastSlot:null,lastOk:null,bonus:{},newCard:null,saidMs:null});
   renderGame(); app.focus({preventScroll:true}); scrollTo(0,0);
   startSong(game.current,true);
 }
 function bonusPanel(){
-  const fields=roundMode().fields;
-  if(!fields.length) return "";
-  const earned=fields.filter(k=>game.bonus[k]===true).length;
-  return `<div class="bonus-box">
-    <p class="bonus-note">Was wurde vor dem Aufdecken richtig genannt?</p>
-    ${fields.map(k=>`<div class="bonus-line"><strong>${FIELD_NAMES[k]}</strong><div class="bonus-choices">
-      <button data-bonus="${k}" data-correct="yes" aria-label="${FIELD_NAMES[k]} richtig, ein Schrom" aria-pressed="${game.bonus[k]===true}">Richtig +1</button>
-      <button data-bonus="${k}" data-correct="no" aria-label="${FIELD_NAMES[k]} nicht gewusst" aria-pressed="${game.bonus[k]===false}">Nicht gewusst</button>
-    </div></div>`).join("")}
-    <p class="bonus-total" role="status">${earned} ${earned===1?"Schrom":"Schrööm"} für Interpret und Titel</p>
-    ${bonusComplete()?"":'<button class="btn sm ghost" id="noMoreBonus">Kein weiterer Treffer</button>'}
-  </div>`;
+  const fields=roundMode().fields, g=game, sek=ms=>Math.max(1,Math.floor(ms/1000));
+  const yearLine=hasTimeline()?`<div class="check-line fix ${g.lastOk?"on":""}"><span>Jahr</span><b>${g.lastOk?"✓ richtig":"✕ daneben"}</b></div>`:"";
+  const lines=fields.map(k=>{const on=g.bonus[k]===true;return `<button class="check-line ${on?"on":""}" data-toggle="${k}" aria-pressed="${on}"><span>${FIELD_NAMES[k]}</span><b>${on?"✓ richtig":"Richtig? Antippen"}</b></button>`;}).join("");
+  let k;
+  if(g.saidMs==null) k=`<p class="kamelle-note">Kein „Han ich jesaat!“, keine Kamelle.</p>`;
+  else if(g.saidMs>kamelleLimit()) k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden jesaat. Für eine Kamelle zu langsam.</p>`;
+  else if(kamelleVerdient()) k=`<p class="kamelle-note win">Nach ${sek(g.saidMs)} Sekunden jesaat und alles richtig: 🍬 1 Kamelle!</p>`;
+  else k=`<p class="kamelle-note">Nach ${sek(g.saidMs)} Sekunden jesaat. Kamelle gibt es nur, wenn alles richtig ist.</p>`;
+  return `<div class="bonus-box"><p class="bonus-note">${fields.length?"Was habt ihr richtig gesagt?":"Auswertung"}</p>${yearLine}${lines}${k}</div>`;
 }
 function renderGame(){
-  const g=game, Pl=g.players[g.turn], s=g.current, mode=roundMode(), duel=isDuel(), bonusEnabled=setup.mode!=="quiz";
+  const g=game, Pl=g.players[g.turn], s=g.current, mode=roundMode(), duel=!mode.timeline, bonusEnabled=true;
   let face;
   if(g.phase==="place"){
     if(g.roundMode==="quiz") face=`<div class="card shown" id="theCard"><div class="artist">${esc(s.a)}</div><div class="title">${esc(s.t)}</div><div class="year">????</div></div>`;
@@ -1922,13 +1944,13 @@ function renderGame(){
       const showArtist=g.roundMode==="artist";
       face=`<div class="card mystery" id="theCard"><div class="prompt">${showArtist?"Interpret vorgegeben":"Titel vorgegeben"}</div><div class="given">${esc(showArtist?s.a:s.t)}</div><div class="missing">${showArtist?"Wie heißt der Song?":"Wer singt das?"}</div></div>`;
     } else face=`<div class="card mystery" id="theCard"><div class="q">?</div><div class="eq" id="pEq"><i></i><i></i><i></i><i></i><i></i></div></div>`;
-  if(g.phase==="place") face=face.replace('id="theCard">','id="theCard"><div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-0.webp" alt=""><span>Leer? Raten!</span></div>');
+  if(g.phase==="place") face=face.replace('id="theCard">','id="theCard"><div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-0.webp" alt=""><span class="uhr" id="uhrZeit">0:00</span><i class="bonbon" id="bonbon" style="--mark:'+(12+kamelleLimit()/30000*80)+'%">🍬</i></div>');
   } else face=`<div class="card shown ${duel?"":g.lastOk?"ok":"bad"}" id="theCard"><div class="artist">${esc(s.a)}</div><div class="title">${esc(s.t)}</div>${duel?"":`<div class="year">${s.y}</div>${s.c?"":'<div class="flag">Jahr nicht abschließend geprüft</div>'}`}</div>`;
   let below="";
   if(g.phase==="result"){
-    if(!duel) below+=`<div class="verdict" style="color:${g.lastOk?"var(--ok)":"var(--rot)"}">${g.lastOk?"Jot jemaht! Ene Schrom op d'r Deckel.":"Leider daneben"}</div>`;
     below+=bonusPanel();
-    below+=`<button class="btn big" id="next" ${bonusComplete()?"":"disabled"}>${progressOf(Pl)>=setup.target?"Ergebnis anzeigen":g.players.length===1?"Nächster Song":"Nächstes Team"}</button>`;
+    const n=roundSchroem();
+    below+=`<button class="btn big" id="next">${n?`${n} ${n===1?"Schrom":"Schrööm"} op d'r Deckel`:"Nix op d'r Deckel. Weiter"}</button>`;
   }
   let tl="";
   if(!duel) for(let i=0;i<=Pl.cards.length;i++){
@@ -1937,19 +1959,21 @@ function renderGame(){
     if(i<Pl.cards.length){const c=Pl.cards[i];tl+=`<div class="tcard ${c===g.newCard?"new":""}"><div class="y">${c.y}</div><div class="t">${esc(c.t)}</div><div class="a">${esc(c.a)}</div></div>`;}
   }
   app.innerHTML=`
-    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${i%2?"lila":"rot"} ${i===g.turn?"on":""}">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`,"",i)}<b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}${bonusEnabled?`, ${p.kamelle} 🍬`:""}</span></div>`).join("")}</div>
+    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${i%2?"lila":"rot"} ${i===g.turn?"on":""}">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`,"",i)}<b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}, 🍬 ${p.kamelle}</span></div>`).join("")}</div>
     <div class="turn-heading"><h2>${esc(Pl.name)} ist dran</h2><span>${mode.label}</span></div>
     <div class="stage">
       <div class="cardcol">
         <div class="cardwrap" id="cardSlot">${face}</div>
         <div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div>
         <div class="status" id="pStatus" role="status"></div>
+        ${g.phase==="place"&&g.roundMode!=="quiz"?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Jesaat nach ${Math.max(1,Math.floor(g.saidMs/1000))} Sekunden. Song läuft weiter.</div>`):""}
+        ${g.phase==="place"&&!store.get("kamelleTipp")?`<div class="tipp" role="note"><b>Schnell sein lohnt sich.</b> ${g.roundMode==="quiz"?"Tippt im Zeitstrahl auf die Lücke":"Ruft eure Antwort und tippt „Han ich jesaat!“"}. Seid ihr vor dem 🍬 am Glas fertig und liegt alles richtig, gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song.<button class="text-button" id="tippOk">Alles klar</button></div>`:""}
         ${below}
       </div>
       <div>
-        ${duel?`${g.phase==="place"?'<p class="answer-prompt">Interpret und Titel laut nennen. Dann gemeinsam auflösen.</p><button class="btn big" id="reveal">Aufdecken</button>':""}<div class="duel-board">${g.players.map(p=>`<div class="duel-score"><span>${esc(p.name)}</span><b>${p.bonusTotal} Punkte</b></div>`).join("")}</div>`:`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.length?(mode.fields.length===2?"Titel und Interpret":mode.fields.map(k=>FIELD_NAMES[k]).join(" und "))+" nennen – dann<br>einordnen. Jeder Treffer gibt ene Schrom!":"Einordnen. Richtig gibt ene Schrom!"}</p>`:""}<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`}
-        <details class="box more" style="margin-top:14px"><summary>Kamelle eintauschen <small>${bonusEnabled?`${Pl.kamelle} 🍬 · `:""}${g.deck.length} im Stapel</small></summary>
-          ${bonusEnabled?`<div class="item"><span>Karte überspringen <span class="mut">(3 🍬)</span></span><button class="btn sm ghost" id="skip" ${Pl.kamelle<3||g.phase!=="place"||!g.deck.length?"disabled":""}>Eintauschen</button></div>`:'<p class="hint">In „Nur das Jahr“ gibt es keine Kamelle.</p>'}
+        ${duel?`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.map(k=>FIELD_NAMES[k]).join(" und ")} laut nennen, dann aufdecken.</p><button class="btn big ghost" id="reveal">Aufdecken</button>`:""}`:`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.length?"Interpret und Titel laut nennen, dann das Jahr einordnen. Jeder Treffer gibt ene Schrom.":"Das Jahr einordnen. Richtig gibt ene Schrom."}</p>`:""}<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`}
+        <details class="box more" style="margin-top:14px"><summary>Kamelle eintauschen <small>${Pl.kamelle} 🍬 · ${g.deck.length} im Stapel</small></summary>
+          <div class="item"><span>Song überspringen <span class="mut">(${KAMELLE_SKIP} 🍬)</span></span><button class="btn sm ghost" id="skip" ${Pl.kamelle<KAMELLE_SKIP||g.phase!=="place"||!g.deck.length?"disabled":""}>Eintauschen</button></div>
           ${playerAlternatives(s)}
           ${g.phase==="result" && P.title?`<p class="hint">Gespielt: ${esc(P.title)}${P.link?` · <a href="${esc(P.link)}" target="_blank" rel="noopener">öffnen</a>`:""}</p>`:""}
         </details>
@@ -1958,7 +1982,8 @@ function renderGame(){
   app.querySelectorAll(".slot[data-i]").forEach(b=>b.onclick=()=>place(+b.dataset.i));
   app.querySelectorAll("[data-bonus]").forEach(b=>b.onclick=()=>setBonus(b.dataset.bonus,b.dataset.correct==="yes"));
   const on=(id,fn)=>{const el=$(id);if(el)el.onclick=fn;};
-  on("#skip",skipSong);on("#next",nextTurn);on("#reveal",revealDuel);
+  on("#skip",skipSong);on("#said",sayNow);on("#tippOk",()=>{store.set("kamelleTipp",1);renderGame();});
+  app.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>setBonus(b.dataset.toggle,game.bonus[b.dataset.toggle]!==true));on("#next",nextTurn);on("#reveal",revealDuel);
   on("#noMoreBonus",()=>{if(!game || game.phase!=="result")return;roundMode().fields.forEach(k=>{if(game.bonus[k]===undefined)game.bonus[k]=false;});renderGame();$("#next").focus({preventScroll:true});});
   app.querySelectorAll("[data-provider]").forEach(b=>b.onclick=()=>{unlockAudio();startSong(g.current,true,b.dataset.provider);renderGame();});
   on("#pPlay",togglePlay);on("#pRestart",restart);on("#pNext",nextMatch);
@@ -1968,30 +1993,36 @@ function renderGame(){
 function setBonus(field,correct){
   if(!game || game.phase!=="result" || !roundMode().fields.includes(field) || typeof correct!=="boolean")return;
   const Pl=game.players[game.turn],previous=game.bonus[field]===true?1:0,delta=(correct?1:0)-previous;
-  game.bonus[field]=correct;Pl.kamelle+=delta;Pl.bonusTotal+=delta;
+  game.bonus[field]=correct;Pl.bonusTotal+=delta;
   renderGame();if(delta>0)celebrate("candy");
-  const choice=app.querySelector(`[data-bonus="${field}"][data-correct="${correct?"yes":"no"}"]`);if(choice)choice.focus({preventScroll:true});
+  const choice=app.querySelector(`[data-toggle="${field}"]`);if(choice)choice.focus({preventScroll:true});
+}
+function sayNow(){
+  if(!game || game.phase!=="place" || game.saidMs!=null)return;
+  game.saidMs=glasUhr.ms;renderGame();
 }
 function revealDuel(){
-  if(!game || game.phase!=="place" || !isDuel())return;
+  if(!game || game.phase!=="place" || hasTimeline())return;
   game.phase="result";renderGame();
 }
 function place(i){
-  if(!game || isDuel() || game.phase!=="place" || !Number.isInteger(i) || i<0 || i>game.players[game.turn].cards.length)return;
+  if(!game || !hasTimeline() || game.phase!=="place" || !Number.isInteger(i) || i<0 || i>game.players[game.turn].cards.length)return;
   const g=game,Pl=g.players[g.turn],c=Pl.cards,y=g.current.y;
   const ok=(i===0 || c[i-1].y<=y)&&(i===c.length || c[i].y>=y);
+  if(g.roundMode==="quiz" && g.saidMs==null) g.saidMs=glasUhr.ms;
   Object.assign(g,{lastSlot:i,lastOk:ok,phase:"result",newCard:null});
-  if(ok){c.splice(i,0,g.current);g.newCard=g.current;}
+  if(ok){c.splice(i,0,g.current);g.newCard=g.current;Pl.yearHits=(Pl.yearHits||0)+1;}
   renderGame();if(ok)celebrate("confetti");
 }
 function skipSong(){
-  if(!game || game.phase!=="place" || setup.mode==="quiz" || !game.deck.length)return;
-  const Pl=game.players[game.turn];if(Pl.kamelle<3)return;
-  Pl.kamelle-=3;game.deck.unshift(game.current);draw();toast("Karte übersprungen · 3 Kamelle eingelöst.");
+  if(!game || game.phase!=="place" || !game.deck.length)return;
+  const Pl=game.players[game.turn];if(Pl.kamelle<KAMELLE_SKIP)return;
+  Pl.kamelle-=KAMELLE_SKIP;game.deck.unshift(game.current);draw();toast(`Song übersprungen, ${KAMELLE_SKIP} Kamelle eingelöst.`);
 }
 function nextTurn(){
   if(!game || game.phase!=="result" || !bonusComplete())return;
   const g=game,Pl=g.players[g.turn];
+  if(kamelleVerdient()){Pl.kamelle++;g.saidMs=null;}
   if(progressOf(Pl)>=setup.target)return endGame(false,Pl);
   g.turn=(g.turn+1)%g.players.length;draw();
 }
