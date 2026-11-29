@@ -1004,8 +1004,8 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .deckel-name .deckel{width:92px}
 .deckel-name input{text-align:center;font-weight:600;border-color:var(--line);background:#fff}
 .deckel-teams{display:flex;gap:10px;overflow-x:auto;padding:8px 10px 10px;margin:0 -10px;scroll-snap-type:x mandatory}
-.tdeckel{flex:0 0 auto;width:118px;display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:start;padding:8px 0 2px;filter:grayscale(.85);opacity:.5;transition:opacity .2s,filter .2s}
-.tdeckel .deckel{width:100px;border-radius:50%;transition:transform .25s}
+.tdeckel{flex:1 1 0;min-width:96px;max-width:124px;display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:start;padding:8px 0 2px;filter:grayscale(.85);opacity:.5;transition:opacity .2s,filter .2s}
+.tdeckel .deckel{width:min(100px,82%);border-radius:50%;transition:transform .25s}
 .tdeckel b{font:700 17px/1.1 var(--dsp);margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tdeckel span{font-size:12px;color:var(--mut)}
 .tdeckel.on{opacity:1;filter:none}
@@ -1029,16 +1029,24 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .end-deckel{display:flex;justify-content:center;gap:12px;margin:8px 0 10px}.end-deckel .deckel{width:180px}
 .donation-footer{border-top-color:var(--rot)}
 @media(max-width:420px){.schrom-logo{width:110px}.schrom-claim{font-size:15px}.schrom-glas{height:56px}}
-.glas-uhr{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
-.glas-uhr img{height:150px;width:auto;filter:drop-shadow(0 2px 3px #0005)}
-.card:has(.glas-uhr){padding-right:84px}
-.glas-uhr .uhr{font:700 15px Barlow;color:#fff;font-variant-numeric:tabular-nums}
-.card.shown .glas-uhr .uhr{color:var(--rot)}
-.glas-uhr .bonbon{position:absolute;left:-26px;top:var(--mark);font-style:normal;font-size:20px;transform:translateY(-50%);transition:filter .3s,opacity .3s}
-.glas-uhr .bonbon::after{content:"";position:absolute;left:22px;top:50%;width:12px;border-top:2px dashed #fff}
-.card.shown .glas-uhr .bonbon::after{border-color:var(--rot)}
-.glas-uhr .bonbon.weg{filter:grayscale(1);opacity:.45}
-.glas-uhr.jesaat .uhr::before{content:"✓ "}
+.hoerbar{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 6px}
+.glas-uhr{position:relative;flex:0 0 auto;padding-left:44px}
+.glas-uhr #cardGlas{height:128px;width:auto;display:block;filter:drop-shadow(0 3px 3px #5a1a1a44)}
+.glas-uhr .bonbon{position:absolute;left:0;top:var(--mark);transform:translateY(-50%);display:flex;align-items:center;transition:filter .3s,opacity .3s}
+.glas-uhr .bonbon img{width:38px;height:auto}
+.glas-uhr .bonbon::after{content:"";width:10px;border-top:2px dashed var(--rot);margin-left:-2px}
+.glas-uhr .bonbon.weg{filter:grayscale(1);opacity:.4}
+.hoer-mitte{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hoer-mitte .controls{margin:0}
+.uhr{font:800 34px/1 var(--dsp);color:var(--rot);font-variant-numeric:tabular-nums}
+.hoerbar:has(.glas-uhr.jesaat) .uhr::before{content:"✓ "}
+.kamelle-skip{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0;padding:10px 14px;border:2px dashed var(--rot);border-radius:12px;background:#fff;color:var(--rot);font:700 16px Barlow}
+.kamelle-skip span{display:flex;margin-right:12px}.kamelle-skip img{width:40px;margin-right:-12px}
+.deckel-wrap{position:relative;display:flex;justify-content:center;width:100%}
+.kamelle-stapel{position:absolute;right:2px;bottom:-4px;display:flex;align-items:center;pointer-events:none}
+.kamelle-stapel img{width:40px;height:auto;margin-left:-24px;transform:rotate(var(--r));filter:drop-shadow(0 1px 1px #0004)}
+.kamelle-stapel b{margin-left:2px;background:var(--rot);color:#fff;font:700 12px/1 Barlow;padding:4px 6px;border-radius:999px}
+.team-gruen{--team:#1d5a34}
 .btn.said{margin:10px 0 4px;background:#fff;color:var(--rot);border:3px solid var(--rot);box-shadow:inset 0 -4px 0 var(--line)}
 .said-done{margin:10px 0 4px;padding:14px;border-radius:12px;background:var(--rot);color:#fff;font-weight:700;text-align:center}
 .tipp{margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--tint);border:1px solid var(--line);font-size:14px;line-height:1.45}
@@ -1049,7 +1057,7 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .check-line.fix{cursor:default}
 .kamelle-note{font-size:14px;color:var(--mut);margin:10px 0}.kamelle-note.win{color:var(--rot);font-weight:700}
 .bonus-box{border-top:0}
-@media(max-width:380px){.glas-uhr img{height:120px}}
+@media(max-width:380px){.glas-uhr #cardGlas{height:110px}.hoerbar{gap:14px}}
 @media(prefers-reduced-motion:reduce){.tdeckel,.tdeckel .deckel{transition:none}}
 .team-rot{--team:var(--rot)}.team-lila{--team:var(--lila)}
 .tdeckel.on b{color:var(--team)}
@@ -1718,7 +1726,7 @@ function updatePlayerUI(){
   if(btn){ btn.setAttribute("aria-label", st==="playing" ? "Pausieren" : "Abspielen"); btn.textContent = st==="playing" ? "❚❚" : "▶︎"; btn.disabled = st==="none"; }
   if(lab){
     const src = playingSource() ? " · " + playingSource() : "";
-    lab.textContent = ({ idle:"", loading:"lädt …", playing:"läuft"+src, paused:"Pause"+src, ended:"vorbei – ▶︎ für nochmal", blocked:"tippen zum Starten", none:P.provider==="sp"&&!spConnected()?"Spotify zuerst unter Playerauswahl verbinden":"Keine Wiedergabe verfügbar – Alternative unter Kamelle eintauschen" })[st] || "";
+    lab.textContent = ({ idle:"", loading:"lädt …", playing:"läuft"+src, paused:"Pause"+src, ended:"vorbei – ▶︎ für nochmal", blocked:"tippen zum Starten", none:P.provider==="sp"&&!spConnected()?"Spotify zuerst unter Playerauswahl verbinden":"Keine Wiedergabe verfügbar – Alternative unter „Andere Wiedergabe“" })[st] || "";
     if(P.mode==="audio" && st==="playing") lab.textContent = "läuft · "+playingSource()+" (max. 30 Sekunden)";
   }
   
@@ -1737,10 +1745,17 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(placeYT);
    ========================================================= */
 let setupOpen = { opts:false, music:false, songs:false };
 function namesFor(theme, n){ const base = (THEMES[theme]||{}).names || []; return Array.from({length:n}, (_,i)=> base[i] || ("Team " + (i+1))); }
-const deckelImg=(n,lila)=>`img/deckel-${lila?"lila-":""}${Math.max(0,Math.min(10,n))}.webp`;
+const TEAM_FARBEN=["rot","lila","gruen"];
+const teamFarbe=i=>TEAM_FARBEN[i%TEAM_FARBEN.length];
+const deckelImg=(n,team)=>`img/deckel-${team%3===0?"":teamFarbe(team)+"-"}${Math.max(0,Math.min(10,n))}.webp`;
+function kamelleStapel(n){
+  if(!n) return "";
+  const show=Math.min(n,5), rot=[-18,10,-6,20,-12];
+  return `<span class="kamelle-stapel" aria-label="${n} ${n===1?"Kamell":"Kamelle"}">${Array.from({length:show},(_,i)=>`<img src="img/kamelle.webp" alt="" style="--r:${rot[i]}deg">`).join("")}${n>5?`<b>${n}</b>`:""}</span>`;
+}
 function deckel(n,label,extra="",team=0){
   const over=n>10?`<span class="deckel-plus">+${n-10}</span>`:"";
-  return `<span class="deckel ${extra}"><img src="${deckelImg(n,team%2===1)}" width="140" height="140" alt="${label}">${over}</span>`;
+  return `<span class="deckel ${extra}"><img src="${deckelImg(n,team)}" width="140" height="140" alt="${label}">${over}</span>`;
 }
 /* Hör-Uhr: volles Kölsch je Song, leert sich in 30 Sekunden Wiedergabe */
 const GLAS_SEK=30; const glasUhr={song:null,ms:0,last:0};
@@ -1775,7 +1790,7 @@ function renderSetup(){
         <label class="l">Wer kritt ene Deckel?</label>
         <div class="stepper"><button id="minus" aria-label="Weniger Teams" ${n<=1?"disabled":""}>−</button><b>${n}</b><button id="plus" aria-label="Mehr Teams" ${n>=6?"disabled":""}>+</button><span class="hint" style="margin-left:auto">bis zu 6 Teams</span></div>
         <div class="chips" style="margin-top:14px">${Object.entries(THEMES).map(([k,t])=>`<button class="chip ${setup.theme===k?"on":""}" data-th="${k}">${t.label}</button>`).join("")}</div>
-        <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name team-${i%2?"lila":"rot"}">${deckel(0,"","",i)}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
+        <div class="names deckel-names" style="margin-top:14px">${setup.names.slice(0,n).map((nm,i)=>`<label class="deckel-name team-${teamFarbe(i)}">${deckel(0,"","",i)}<input type="text" data-i="${i}" aria-label="Name Team ${i+1}" value="${esc(nm)}" maxlength="22"></label>`).join("")}</div>
       </div>
       <button class="btn red big" id="start">Opjepass!</button>
       <p class="selection-warning" id="selectionWarning" hidden></p>
@@ -1877,7 +1892,7 @@ function renderSpotifyBox(){
   if(spConnected()){
     const st = SP.failed ? `⚠︎ ${esc(SP.err||"Problem")}` : SP.ready ? "✓ bereit" : "lädt beim ersten Song …";
     return `<p style="margin:0 0 10px"><b>Spotify verbunden</b>${SP.user?` als ${esc(SP.user)}`:""}. <span class="mut">${st}</span></p>
-      <p class="hint">Songs laufen über Spotify, ab Anfang, 90 Sekunden. Alternativen findet ihr im Spiel unter „Kamelle eintauschen“.</p>
+      <p class="hint">Songs laufen über Spotify, ab Anfang, 90 Sekunden. Alternativen findet ihr im Spiel unter „Andere Wiedergabe“.</p>
       <button class="btn sm ghost" id="spOut">Spotify trennen</button>`;
   }
   return `<p class="hint" style="margin-top:0">Mit <b>Spotify Premium</b> könnt ihr direkt hier hören. Einmalig verknüpfen:</p>
@@ -1944,7 +1959,6 @@ function renderGame(){
       const showArtist=g.roundMode==="artist";
       face=`<div class="card mystery" id="theCard"><div class="prompt">${showArtist?"Interpret vorgegeben":"Titel vorgegeben"}</div><div class="given">${esc(showArtist?s.a:s.t)}</div><div class="missing">${showArtist?"Wie heißt der Song?":"Wer singt das?"}</div></div>`;
     } else face=`<div class="card mystery" id="theCard"><div class="q">?</div><div class="eq" id="pEq"><i></i><i></i><i></i><i></i><i></i></div></div>`;
-  if(g.phase==="place") face=face.replace('id="theCard">','id="theCard"><div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-0.webp" alt=""><span class="uhr" id="uhrZeit">0:00</span><i class="bonbon" id="bonbon" style="--mark:'+(12+kamelleLimit()/30000*80)+'%">🍬</i></div>');
   } else face=`<div class="card shown ${duel?"":g.lastOk?"ok":"bad"}" id="theCard"><div class="artist">${esc(s.a)}</div><div class="title">${esc(s.t)}</div>${duel?"":`<div class="year">${s.y}</div>${s.c?"":'<div class="flag">Jahr nicht abschließend geprüft</div>'}`}</div>`;
   let below="";
   if(g.phase==="result"){
@@ -1959,21 +1973,24 @@ function renderGame(){
     if(i<Pl.cards.length){const c=Pl.cards[i];tl+=`<div class="tcard ${c===g.newCard?"new":""}"><div class="y">${c.y}</div><div class="t">${esc(c.t)}</div><div class="a">${esc(c.a)}</div></div>`;}
   }
   app.innerHTML=`
-    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${i%2?"lila":"rot"} ${i===g.turn?"on":""}">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`,"",i)}<b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}, 🍬 ${p.kamelle}</span></div>`).join("")}</div>
+    <div class="teams deckel-teams">${g.players.map((p,i)=>`<div class="tdeckel team-${teamFarbe(i)} ${i===g.turn?"on":""}"><span class="deckel-wrap">${deckel(progressOf(p),`${progressOf(p)} ${progressOf(p)===1?"Schrom":"Schrööm"}`,"",i)}${kamelleStapel(p.kamelle)}</span><b>${esc(p.name)}</b><span>${progressOf(p)} von ${setup.target}</span></div>`).join("")}</div>
     <div class="turn-heading"><h2>${esc(Pl.name)} ist dran</h2><span>${mode.label}</span></div>
     <div class="stage">
       <div class="cardcol">
         <div class="cardwrap" id="cardSlot">${face}</div>
-        <div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div>
+        <div class="hoerbar ${g.phase==="place"?"mit-glas":""}">
+          ${g.phase==="place"?`<div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-0.webp" alt=""><span class="bonbon" id="bonbon" style="--mark:${12+kamelleLimit()/30000*80}%"><img src="img/kamelle.webp" alt=""></span></div>`:""}
+          <div class="hoer-mitte">${g.phase==="place"?'<span class="uhr" id="uhrZeit" aria-label="Hörzeit">0:00</span>':""}<div class="controls"><button class="cbtn" id="pRestart" aria-label="Von vorn abspielen">↺</button><button class="play" id="pPlay" aria-label="Abspielen">▶︎</button><button class="cbtn" id="pNext" aria-label="Nächste Audioquelle">↻</button></div></div>
+        </div>
         <div class="status" id="pStatus" role="status"></div>
         ${g.phase==="place"&&g.roundMode!=="quiz"?(g.saidMs==null?'<button class="btn big said" id="said">Han ich jesaat!</button>':`<div class="said-done" role="status">✓ Jesaat nach ${Math.max(1,Math.floor(g.saidMs/1000))} Sekunden. Song läuft weiter.</div>`):""}
-        ${g.phase==="place"&&!store.get("kamelleTipp")?`<div class="tipp" role="note"><b>Schnell sein lohnt sich.</b> ${g.roundMode==="quiz"?"Tippt im Zeitstrahl auf die Lücke":"Ruft eure Antwort und tippt „Han ich jesaat!“"}. Seid ihr vor dem 🍬 am Glas fertig und liegt alles richtig, gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song.<button class="text-button" id="tippOk">Alles klar</button></div>`:""}
+        ${g.phase==="place"&&Pl.kamelle>=KAMELLE_SKIP&&g.deck.length?`<button class="kamelle-skip" id="skip"><span><img src="img/kamelle.webp" alt=""><img src="img/kamelle.webp" alt=""></span>${KAMELLE_SKIP} Kamelle: Song överspringe</button>`:""}
+        ${g.phase==="place"&&!store.get("kamelleTipp")?`<div class="tipp" role="note"><b>Schnell sein lohnt sich.</b> ${g.roundMode==="quiz"?"Tippt im Zeitstrahl auf die Lücke":"Ruft eure Antwort und tippt „Han ich jesaat!“"}. Seid ihr fertig, bevor das Kölsch unter die Kamell sinkt, und liegt alles richtig, gibt's 1 Kamelle. ${KAMELLE_SKIP} Kamelle überspringen einen Song.<button class="text-button" id="tippOk">Alles klar</button></div>`:""}
         ${below}
       </div>
       <div>
         ${duel?`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.map(k=>FIELD_NAMES[k]).join(" und ")} laut nennen, dann aufdecken.</p><button class="btn big ghost" id="reveal">Aufdecken</button>`:""}`:`${g.phase==="place"?`<p class="answer-prompt">${mode.fields.length?"Interpret und Titel laut nennen, dann das Jahr einordnen. Jeder Treffer gibt ene Schrom.":"Das Jahr einordnen. Richtig gibt ene Schrom."}</p>`:""}<div class="timeline" tabindex="0" aria-label="Zeitstrahl, seitlich scrollbar">${tl}</div>`}
-        <details class="box more" style="margin-top:14px"><summary>Kamelle eintauschen <small>${Pl.kamelle} 🍬 · ${g.deck.length} im Stapel</small></summary>
-          <div class="item"><span>Song überspringen <span class="mut">(${KAMELLE_SKIP} 🍬)</span></span><button class="btn sm ghost" id="skip" ${Pl.kamelle<KAMELLE_SKIP||g.phase!=="place"||!g.deck.length?"disabled":""}>Eintauschen</button></div>
+        <details class="box more" style="margin-top:14px"><summary>Andere Wiedergabe <small>${g.deck.length} Songs im Stapel</small></summary>
           ${playerAlternatives(s)}
           ${g.phase==="result" && P.title?`<p class="hint">Gespielt: ${esc(P.title)}${P.link?` · <a href="${esc(P.link)}" target="_blank" rel="noopener">öffnen</a>`:""}</p>`:""}
         </details>

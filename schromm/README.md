@@ -2,7 +2,7 @@
 
 Welche Session war dat noch ens?
 
-Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel, Team 1 mit rotem, Team 2 mit lila Rand (danach im Wechsel). Jeder Treffer ist ein Schrom (Strich), mehrere sind Schrööm. Wer zuerst 10 Schrööm hat, gewinnt.
+Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel: Team 1 rot, Team 2 lila, Team 3 grün (danach im Wechsel). Verdiente Kamelle liegen auf dem Deckel. Jeder Treffer ist ein Schrom (Strich), mehrere sind Schrööm. Wer zuerst 10 Schrööm hat, gewinnt.
 
 Statische Website: alles liegt in `index.html` plus Grafiken in `img/`.
 
@@ -21,7 +21,7 @@ Den Zeitstrahl gibt es nur, wenn das Jahr geraten wird. Die Startkarte zählt ni
 
 ## Kamelle und Hör-Uhr
 
-Auf der Rätselkarte steht ein Kölsch. Jeder Song bringt ein volles Glas, das sich während 30 Sekunden Wiedergabe leert; darunter laufen die Sekunden mit.
+Neben den Play-Knöpfen steht ein Kölsch. Jeder Song bringt ein volles Glas, das sich während 30 Sekunden Wiedergabe leert; darunter laufen die Sekunden mit.
 
 - Antwort rufen und **„Han ich jesaat!“** tippen. Der Song läuft weiter, Uhr und Knopf zeigen den Zeitpunkt. Bei „Nur das Jahr“ zählt das Tippen auf die Lücke.
 - Vor dem 🍬 am Glas jesaat und **alles** richtig: 1 Kamelle. Grenze: 8 Sekunden bei einer Sache, 15 Sekunden bei zwei oder drei.
@@ -34,6 +34,8 @@ Auf der Rätselkarte steht ein Kölsch. Jeder Song bringt ein volles Glas, das s
 | --- | --- |
 | `img/deckel-0.webp` bis `deckel-10.webp` | roter Deckel mit 0 bis 10 Schrööm |
 | `img/deckel-lila-0.webp` bis `deckel-lila-10.webp` | lila Deckel mit 0 bis 10 Schrööm |
+| `img/deckel-gruen-0.webp` bis `deckel-gruen-10.webp` | grüner Deckel, Striche aus dem roten Satz übertragen |
+| `img/kamelle.webp` | Kamell |
 | `img/glas-0.webp` bis `glas-9.webp` | Kölschstange von voll bis leer |
 | `img/logo.webp`, `logo-klein.webp`, `icon.png` | Logo |
 
