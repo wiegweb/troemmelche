@@ -982,14 +982,11 @@ body{font-family:Barlow,system-ui,sans-serif;background:var(--paper)}
 .topbar .schrom-header{position:relative;max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px 12px;border:0}
 .schrom-logo{width:132px;height:auto;flex:0 0 auto;filter:drop-shadow(0 2px 3px #0004)}
 .schrom-claim{color:#fff;font:600 17px/1.2 var(--dsp);max-width:12em}
-.schrom-glas{height:64px;width:auto;margin-left:auto;filter:drop-shadow(0 2px 2px #0003)}
-.schrom-glas:not([hidden])+.header-actions{margin-left:6px}
 .topbar .header-actions{position:static;margin-left:auto;display:flex;align-items:center;gap:8px}
 .topbar #btnRules.header-help{display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;font:700 22px Barlow}
 .topbar #btnRules.header-help:hover{background:#ffffff22}
 .topbar .header-actions #btnNew{background:transparent;border:2px solid #fff;border-radius:999px;color:#fff;padding:6px 14px;font:700 14px Barlow;min-height:44px}
 .topbar #btnRules:focus-visible,.topbar #btnNew:focus-visible{outline:3px solid #fff;outline-offset:3px}
-body:has(#headGlas:not([hidden])) .schrom-claim{display:none}
 .box{border:1px solid var(--line);border-radius:14px}
 .l{font:700 17px var(--dsp);letter-spacing:0;text-transform:none;color:var(--ink)}
 .btn{background:var(--rot);border-radius:12px}
@@ -1006,12 +1003,14 @@ body:has(#headGlas:not([hidden])) .schrom-claim{display:none}
 .deckel-name{display:flex;flex-direction:column;align-items:center;gap:6px}
 .deckel-name .deckel{width:92px}
 .deckel-name input{text-align:center;font-weight:600;border-color:var(--line);background:#fff}
-.deckel-teams{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
-.tdeckel{flex:0 0 auto;width:112px;display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:start;opacity:.62;transition:opacity .2s}
-.tdeckel .deckel{width:104px;border-radius:50%}
+.deckel-teams{display:flex;gap:10px;overflow-x:auto;padding:8px 10px 10px;margin:0 -10px;scroll-snap-type:x mandatory}
+.tdeckel{flex:0 0 auto;width:118px;display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:start;padding:8px 0 2px;filter:grayscale(.85);opacity:.5;transition:opacity .2s,filter .2s}
+.tdeckel .deckel{width:100px;border-radius:50%;transition:transform .25s}
 .tdeckel b{font:700 17px/1.1 var(--dsp);margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tdeckel span{font-size:12px;color:var(--mut)}
-.tdeckel.on{opacity:1}
+.tdeckel.on{opacity:1;filter:none}
+.tdeckel.on .deckel{transform:scale(1.08)}
+.tdeckel.on b{margin-top:12px}
 .tdeckel.on .deckel{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--rot)}
 .deckel-teams:has(.tdeckel:nth-child(-n+2):last-child){justify-content:center}
 .turn-heading h2{font:800 26px var(--dsp);letter-spacing:0}
@@ -1030,6 +1029,14 @@ body:has(#headGlas:not([hidden])) .schrom-claim{display:none}
 .end-deckel{display:flex;justify-content:center;gap:12px;margin:8px 0 10px}.end-deckel .deckel{width:180px}
 .donation-footer{border-top-color:var(--rot)}
 @media(max-width:420px){.schrom-logo{width:110px}.schrom-claim{font-size:15px}.schrom-glas{height:56px}}
+.card.mystery{padding-right:84px}
+.glas-uhr{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:4px}
+.glas-uhr img{height:150px;width:auto;filter:drop-shadow(0 2px 3px #0005)}
+.glas-uhr span{font:700 12px Barlow;color:#fff;opacity:0;transition:opacity .3s}
+.glas-uhr.leer span{opacity:1}
+.card.mystery:has(.glas-uhr) .q,.card.mystery:has(.glas-uhr) .eq{margin-left:84px}
+@media(max-width:380px){.glas-uhr img{height:120px}}
+@media(prefers-reduced-motion:reduce){.tdeckel,.tdeckel .deckel{transition:none}}
 </style>
 <link rel="preload" as="image" href="img/logo-klein.webp">
 </head>
@@ -1038,7 +1045,6 @@ body:has(#headGlas:not([hidden])) .schrom-claim{display:none}
   <div class="brand header-accessible"><div class="logo"><h1 id="gameName"></h1></div><p class="header-subtitle">Welche Session war dat noch ens?</p></div>
   <img class="schrom-logo" src="img/logo-klein.webp" width="300" height="200" alt="" aria-hidden="true">
   <div class="schrom-claim" aria-hidden="true">Welche Session war dat noch ens?</div>
-  <img class="schrom-glas" id="headGlas" src="img/glas-0.webp" alt="" hidden>
   <nav class="nav header-actions" aria-label="Spielaktionen">
     <button class="ib" id="btnNew" style="display:none">Neu</button>
     <button class="ib header-help" id="btnRules" type="button" aria-label="Spielregeln und Hilfe öffnen" title="Spielregeln und Hilfe öffnen">?</button>
@@ -1710,20 +1716,25 @@ function deckel(n,label,extra=""){
   const over=n>10?`<span class="deckel-plus">+${n-10}</span>`:"";
   return `<span class="deckel ${extra}"><img src="${deckelImg(n)}" width="140" height="140" alt="${label}">${over}</span>`;
 }
+/* Hör-Uhr: volles Kölsch je Song, leert sich in 30 Sekunden Wiedergabe */
+const GLAS_SEK=30; const glasUhr={song:null,ms:0,last:0};
 function setGlas(){
-  const el=$("#headGlas"); if(!el) return;
-  if(!game || game.phase==="finished"){ el.hidden=true; return; }
-  const best=Math.max(0,...game.players.map(progressOf));
-  const share=Math.min(1,best/Math.max(1,setup.target));
-  const i=Math.min(9,Math.round(share*9));
-  el.src=`img/glas-${i}.webp`; el.hidden=false;
-  el.alt=""; el.title=i>=9?"Fast leer: gleich ist Schluss":"So weit ist die Runde";
+  const el=$("#cardGlas"); if(!el) return;
+  if(glasUhr.song!==(game&&game.current)){ glasUhr.song=game&&game.current; glasUhr.ms=0; }
+  const i=Math.min(9,Math.floor(glasUhr.ms/1000/GLAS_SEK*10));
+  const src=`img/glas-${i}.webp`; if(!el.src.endsWith(src)) el.src=src;
+  el.closest(".glas-uhr")?.classList.toggle("leer",i>=9);
 }
+setInterval(()=>{
+  const now=Date.now(), dt=glasUhr.last?now-glasUhr.last:0; glasUhr.last=now;
+  if(game && game.phase==="place" && P.state==="playing"){ glasUhr.ms+=dt; setGlas(); }
+},250);
+if(typeof Image!=="undefined") for(let i=0;i<10;i++){ const im=new Image(); im.src=`img/glas-${i}.webp`; }
 function renderSetupIfOpen(){ if(!game && $("#setupRoot")) renderSetup(); }
 function renderSetup(){
   if(testing) cancelTests();
   clearCelebrations();listPlaying=null; stopAll(); P.song = null; P.mode = null; game = null;
-  $("#btnNew").style.display = "none"; setGlas();
+  $("#btnNew").style.display = "none";
   while(setup.names.length < setup.count) setup.names.push(namesFor(setup.theme, setup.count)[setup.names.length]);
   const n = setup.count;
   const valid = songs.filter(s=>s.enabled!==false && s.a && s.t && validYear(s.y)).length;
@@ -1908,6 +1919,7 @@ function renderGame(){
       const showArtist=g.roundMode==="artist";
       face=`<div class="card mystery" id="theCard"><div class="prompt">${showArtist?"Interpret vorgegeben":"Titel vorgegeben"}</div><div class="given">${esc(showArtist?s.a:s.t)}</div><div class="missing">${showArtist?"Wie heißt der Song?":"Wer singt das?"}</div></div>`;
     } else face=`<div class="card mystery" id="theCard"><div class="q">?</div><div class="eq" id="pEq"><i></i><i></i><i></i><i></i><i></i></div></div>`;
+  if(g.phase==="place") face=face.replace('id="theCard">','id="theCard"><div class="glas-uhr" aria-hidden="true"><img id="cardGlas" src="img/glas-0.webp" alt=""><span>Leer? Raten!</span></div>');
   } else face=`<div class="card shown ${duel?"":g.lastOk?"ok":"bad"}" id="theCard"><div class="artist">${esc(s.a)}</div><div class="title">${esc(s.t)}</div>${duel?"":`<div class="year">${s.y}</div>${s.c?"":'<div class="flag">Jahr nicht abschließend geprüft</div>'}`}</div>`;
   let below="";
   if(g.phase==="result"){
@@ -1986,7 +1998,6 @@ function endGame(deckEmpty,winner){
   const highest=Math.max(...g.players.map(progressOf));
   const winners=winner?[winner]:g.players.filter(p=>progressOf(p)===highest);
   game=null;placeYT();game=g;
-  setGlas();
   app.innerHTML=`<div class="end"><div class="end-deckel">${winners.map(p=>deckel(progressOf(p),esc(p.name))).join("")}</div><div class="hint">${deckEmpty?"Der Stapel ist leer.":"Deckel voll!"}</div><div class="big">${winners.map(p=>esc(p.name)).join(" & ")}</div><div style="font-weight:700;font-size:20px">${winners.length>1?"teilen sich den Sieg":"hat gewonnen!"}</div>
   <div class="mini" style="justify-content:center;margin:18px 0 22px">${g.players.map(p=>`<span>${esc(p.name)}: <b>${progressOf(p)}</b> ${isDuel()?"Punkte":"Schrööm"}${!isDuel() && setup.mode!=="quiz"?`, ${p.bonusTotal} Bonuspunkte`:""}</span>`).join("")}</div>
   <div class="row" style="max-width:420px;margin:auto"><button class="btn" id="again">Noch eine Runde</button><button class="btn ghost" id="toSetup">Einstellungen</button></div>${donationFooter()}</div>`;

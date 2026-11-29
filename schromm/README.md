@@ -2,7 +2,7 @@
 
 Welche Session war dat noch ens?
 
-Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel. Für jeden richtig eingeordneten Song gibt es einen Schrom (Strich), mehrere sind Schrööm. Das Kölschglas oben zeigt, wie weit die Runde ist: Je näher ein Team am Ziel ist, desto leerer ist das Glas.
+Kölsches Musikspiel für 1 bis 6 Teams. Jedes Team hat einen Bierdeckel. Für jeden richtig eingeordneten Song gibt es einen Schrom (Strich), mehrere sind Schrööm. Auf der Rätselkarte steht ein Kölsch als Hör-Uhr: Jeder Song bringt ein volles Glas, das sich während 30 Sekunden Wiedergabe leert. Leer heißt: raten!
 
 Statische Website: alles liegt in `index.html` plus Grafiken in `img/`. Spiellogik, Modi und Songliste stammen aus Trömmelche.
 
